@@ -335,7 +335,46 @@ function load(){
     return d;}}catch(e){}
   return init();
 }
+/* =========================================================
+   IMPORTAÇÃO 30/11/2026 — edital verticalizado (Estude Certo)
+   st: tópicos com teoria concluída · q: questões [id,certas,erradas]
+   Regras: nunca rebaixa status; questões só substituem se o
+   total importado for maior que o já lançado (sem duplicar).
+   ========================================================= */
+const IMPORT_ID='edital-2026-11-30';
+const rng=(k,a,b)=>Array.from({length:b-a+1},(_,i)=>k+'-'+(a+i));
+const IMPORT={
+  st:[...rng('por',0,17),'tra-20',...rng('rlm',7,14),...rng('inf',0,14),...rng('adm',0,23),
+      ...rng('con',0,12),...rng('pen',0,7),...rng('ppe',0,8),'leg-0'],
+  q:[['por-0',26,16],['por-1',37,8],['por-2',31,8],
+     ['tra-0',40,0],['tra-20',21,5],
+     ['rlm-7',3,1],
+     ['inf-0',19,2],['inf-5',17,7],['inf-13',24,7],['inf-7',32,13],
+     ['adm-2',78,15],['adm-6',22,4],['adm-17',33,11],
+     ['con-0',156,48],['con-11',9,6],
+     ['pen-0',84,22],['pen-8',24,6],
+     ['ppe-0',71,19],['ppe-1',43,9],['ppe-2',61,19],['ppe-5',28,13],['ppe-8',13,3],
+     ['leg-0',81,19]]
+};
+function applyImport(d){
+  d.imports=d.imports||[];if(d.imports.includes(IMPORT_ID))return null;
+  const td=today();let nq=0;
+  IMPORT.q.forEach(([id,c,e])=>{const t=d.topics[id];if(!t)return;
+    if(c+e>t.c+t.e){nq+=(c+e)-(t.c+t.e);t.c=c;t.e=e}
+    if(t.st===0)t.st=1;});
+  const novos=IMPORT.st.filter(id=>d.topics[id]&&d.topics[id].st!==2);
+  novos.forEach(id=>{const t=d.topics[id];t.st=2;t.stage=0;t.imp=1});
+  /* agenda das 1ªs revisões: espalhadas em 28 dias, mais fracos/mais pesados primeiro
+     (evita uma avalanche de revisões no mesmo dia) */
+  const score=id=>{const [k]=id.split('-'),t=d.topics[id],a=pct(t.c,t.e);return 0.5*DM[k].w/MAXW+0.5*(1-(a==null?75:a)/100)};
+  novos.sort((a,b)=>score(b)-score(a)).forEach((id,i)=>{d.topics[id].next=addDays(td,Math.floor(i*28/novos.length))});
+  /* novo ciclo */
+  const ant=d.cycle.n;d.cycle={n:ant+1,done:{},inicio:td,origem:'Importação do edital 30/11'};
+  d.imports.push(IMPORT_ID);
+  return {novos:novos.length,nq,ciclo:d.cycle.n};
+}
 let S=load();
+const IMP_RES=applyImport(S);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não foi possível salvar no navegador')}};
 
 /* ---------- cálculos ---------- */
@@ -563,6 +602,7 @@ V.ciclo=()=>{
    </table>
    <div class="tip"><b>Ciclo adaptativo:</b> a cota parte do peso de cada disciplina na prova e se ajusta ao seu desempenho (com 10+ questões): acerto <span class="neg">abaixo de 60%</span> recebe +35% de tempo; 60–74%, +15%; 85% ou mais, −20%. Disciplina com teoria toda concluída fica com cota reduzida (só questões).</div>
    <div class="tip"><b>Por que essa ordem?</b> ela <span class="term">intercala</span> tipos de conteúdo (linguagem → lei → cálculo → lei…). Alternar assuntos dá a sensação de render menos, mas a pesquisa sobre <span class="term">prática intercalada</span> mostra retenção maior do que estudar uma matéria em bloco.</div>
+   <button class="btn sm" onclick="if(confirm('Gerar um novo ciclo com base no que você já estudou? (as cotas são recalculadas pelo seu progresso e acerto atuais)')){S.cycle={n:S.cycle.n+1,done:{},inicio:today()};save();render();toast('Ciclo nº '+S.cycle.n+' gerado')}">Gerar novo ciclo</button>
    <button class="btn sec sm" onclick="if(confirm('Zerar o progresso do ciclo atual?')){S.cycle.done={};save();render()}">Reiniciar ciclo atual</button>
   </div></div>`;
 };
@@ -768,6 +808,14 @@ function exportData(){const b=new Blob([JSON.stringify(S,null,1)],{type:'applica
 function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.topics)throw 0;localStorage.setItem(KEY,JSON.stringify(d));S=load();save();render();toast('Backup importado ✔')}catch(e){toast('Arquivo inválido')}};r.readAsText(f)}
 
 render();
+if(IMP_RES){save();render();
+  const o=cycleOrder();
+  modal('PROGRESSO ATUALIZADO · NOVO CICLO',`<p style="margin-top:0">Importei o seu <b>edital verticalizado de 30/11</b>:</p>
+   <ul><li><b>${IMP_RES.novos}</b> tópicos marcados como <span class="term">teoria concluída</span></li>
+   <li><b>${IMP_RES.nq}</b> questões lançadas no desempenho</li>
+   <li>1ªs revisões distribuídas nos próximos <b>28 dias</b> — os tópicos com menor acerto vêm primeiro</li></ul>
+   <p><b>Ciclo nº ${IMP_RES.ciclo}</b> gerado. Teoria nova concentrada em: ${o.filter(x=>nextTopic(x.k)).sort((a,b)=>b.q-a.q).map(x=>`<span class="term">${DM[x.k].n}</span> (${fmtMin(x.q)})`).join(', ')}. As matérias já fechadas ficam com cota menor, só de questões.</p>
+   <div style="text-align:right"><button class="btn sec" onclick="closeModal()">OK</button> <button class="btn" onclick="closeModal();go('ciclo')">Ver ciclo</button></div>`);}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
