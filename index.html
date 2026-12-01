@@ -396,6 +396,17 @@ function nextTopic(k){const d=DM[k];
   for(let i=0;i<d.t.length;i++){if(S.topics[k+'-'+i].st===1)return k+'-'+i}
   for(let i=0;i<d.t.length;i++){if(S.topics[k+'-'+i].st===0)return k+'-'+i}
   return null;}
+/* o que fazer em cada disciplina: teoria pendente → próximo tópico;
+   teoria toda concluída → tópico para QUESTÕES (mais fraco / menos testado / revisão vencida,
+   sem repetir o que já foi praticado neste ciclo) */
+function focus(k){const tp=nextTopic(k);if(tp)return {id:tp,tipo:'estudo',mot:''};
+  const d=DM[k],ini=S.cycle.inicio||'0000-00-00';
+  const feitos=new Set(S.sessions.filter(s=>s.disc===k&&s.date>=ini).map(s=>s.topic));
+  const c=d.t.map((_,i)=>k+'-'+i).map(id=>{const t=S.topics[id],n=t.c+t.e,a=pct(t.c,t.e);
+    let sc=n<10?60-n:a;if(t.next&&t.next<=today())sc-=15;if(feitos.has(id))sc+=100;
+    return {id,sc,n,a}}).sort((x,y)=>x.sc-y.sc)[0];
+  return {id:c.id,tipo:'questoes',mot:c.n<10?(c.n?'só '+c.n+' questões feitas até agora':'ainda sem questões neste assunto'):c.a+'% de acerto — o mais fraco da disciplina'};}
+const focusHtml=f=>f.tipo==='estudo'?esc(tName(f.id)):`<span class="pill p1">Questões</span> ${esc(tName(f.id))}<div class="muted">${f.mot}</div>`;
 function cycleOrder(){const q=quotas();return DISC.map(d=>({k:d.k,q:q[d.k],done:S.cycle.done[d.k]||0}))}
 function nextDiscs(n){const o=cycleOrder();const pend=o.filter(x=>x.done<x.q);return (pend.length?pend:o).slice(0,n)}
 function checkCycle(){const o=cycleOrder();if(o.every(x=>x.done>=x.q)){S.cycle.n++;S.cycle.done={};toast('Ciclo concluído! Iniciando ciclo '+S.cycle.n)}}
@@ -473,15 +484,15 @@ V.home=()=>{
   const studyMin=S.config.horasDia*60-revMin;
   const plano=[
     `<tr><td><b>1</b></td><td><span class="term">Revisões programadas</span> — ${dr.length?dr.slice(0,3).map(r=>esc(tName(r.id))).join('; ')+(dr.length>3?` (+${dr.length-3})`:''):'nenhuma vencida hoje: faça 10 questões de um tópico concluído'}</td><td>${fmtMin(Math.round(revMin*0.6))}</td><td>${dr.length?`<button class="btn sm" onclick="startFor('${dr[0].id}','revisao')">Iniciar</button>`:''}</td></tr>`,
-    ...nd.map((x,i)=>{const tp=nextTopic(x.k);return `<tr><td><b>${i+2}</b></td><td><span class="term">${DM[x.k].n}</span> — ${tp?esc(tName(tp)):'edital da disciplina concluído: só questões'}<div class="muted">Teoria curta → questões Cebraspe → anote os erros</div></td><td>${fmtMin(Math.min(Math.round(studyMin/2),Math.max(30,x.q-x.done)))}</td><td><button class="btn sm" onclick="startFor('${tp||x.k+'-0'}','estudo')">Iniciar</button></td></tr>`}),
+    ...nd.map((x,i)=>{const f=focus(x.k),tp=f.id;return `<tr><td><b>${i+2}</b></td><td><span class="term">${DM[x.k].n}</span> — ${focusHtml(f)}<div class="muted">${f.tipo==='estudo'?'Teoria curta → questões Cebraspe → anote os erros':'Bloco de questões Cebraspe neste assunto → cadastre os erros no caderno'}</div></td><td>${fmtMin(Math.min(Math.round(studyMin/2),Math.max(30,x.q-x.done)))}</td><td><button class="btn sm" onclick="startFor('${tp}','${f.tipo}')">Iniciar</button></td></tr>`}),
     `<tr><td><b>4</b></td><td><span class="term">Caderno de erros</span> — ${de.length} erro(s) para revisar hoje</td><td>${fmtMin(Math.round(revMin*0.4))}</td><td>${de.length?`<button class="btn sm" onclick="go('erros');setTimeout(startErrReview,50)">Revisar</button>`:''}</td></tr>`];
   const h=new Date().getHours(),sau=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
-  const nx=nd[0],ntp=nextTopic(nx.k);
+  const nx=nd[0],nf=focus(nx.k),ntp=nf.id;
   const dataLonga=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   return `
   <div class="hero"><div class="s">${sau}! · ${dataLonga}</div>
-   <div class="h">Próximo no ciclo</div><div class="t">${DM[nx.k].n}</div><div class="tp">${ntp?esc(tName(ntp)):'Teoria concluída — só questões'}</div>
-   <div class="acts"><button class="btn white" onclick="startFor('${ntp||nx.k+'-0'}','estudo')">▶ Começar agora</button>${dr.length?`<button class="btn ghost" onclick="go('rev')">${dr.length} revisão(ões) vencida(s)</button>`:''}${de.length?`<button class="btn ghost" onclick="go('erros')">${de.length} erro(s) para revisar</button>`:''}</div></div>
+   <div class="h">Próximo no ciclo</div><div class="t">${DM[nx.k].n}</div><div class="tp">${nf.tipo==='estudo'?esc(tName(ntp)):'Questões: '+esc(tName(ntp))+' · '+nf.mot}</div>
+   <div class="acts"><button class="btn white" onclick="startFor('${ntp}','${nf.tipo}')">▶ Começar agora</button>${dr.length?`<button class="btn ghost" onclick="go('rev')">${dr.length} revisão(ões) vencida(s)</button>`:''}${de.length?`<button class="btn ghost" onclick="go('erros')">${de.length} erro(s) para revisar</button>`:''}</div></div>
   <div class="grid g4" style="margin-bottom:16px">
     <div class="kpi"><div class="l">Hoje</div><div class="v">${fmtMin(minH)}</div><div class="s">meta ${fmtMin(S.config.horasDia*60)}</div>${bar(100*minH/(S.config.horasDia*60))}</div>
     <div class="kpi"><div class="l">Questões hoje</div><div class="v">${qH}</div><div class="s">meta ${S.config.metaQ} · ${pct(cH,qH-cH)??'—'}% acerto</div>${bar(100*qH/S.config.metaQ)}</div>
@@ -500,7 +511,7 @@ V.home=()=>{
 };
 
 V.timer=()=>{
-  const T=S.timer;const k=T?.disc||nextDiscs(1)[0].k;const tp=T?.topic||nextTopic(k)||k+'-0';
+  const T=S.timer;const k=T?.disc||nextDiscs(1)[0].k;const tp=T?.topic||focus(k).id;
   return `<div class="card"><h2>Cronômetro de estudos</h2><div class="bd">
    <div class="row">
     <div><label>Disciplina</label><select id="tDisc" onchange="tSel()" ${T?.run?'disabled':''}>${discOpts(k)}</select></div>
@@ -519,7 +530,7 @@ V.timer=()=>{
   </div></div>`;
 };
 function tSel(){const k=$('#tDisc').value;const tt=$('#tTop');
-  if(!tt.value.startsWith(k+'-')){tt.innerHTML=topicOpts(k,nextTopic(k)||k+'-0')}
+  if(!tt.value.startsWith(k+'-')){tt.innerHTML=topicOpts(k,focus(k).id)}
   if(S.timer){S.timer.disc=k;S.timer.topic=tt.value;S.timer.tipo=$('#tTipo').value;if(!S.timer.run&&!S.timer.acc)S.timer.mode=$('#tMode').value;save()}}
 function startFor(id,tipo){const [k]=id.split('-');
   if(S.timer&&(S.timer.run||S.timer.acc)){if(!confirm('Há um cronômetro em andamento. Substituir?'))return go('timer')}
@@ -568,11 +579,11 @@ setInterval(tick,1000);
 
 /* ---------- registrar sessão ---------- */
 function openSession(p={}){
-  const k=p.disc||nextDiscs(1)[0].k;const tp=p.topic||nextTopic(k)||k+'-0';const tipo=p.tipo||'estudo';
+  const k=p.disc||nextDiscs(1)[0].k;const tp=p.topic||focus(k).id;const tipo=p.tipo||focus(k).tipo;
   modal('REGISTRAR SESSÃO',`
    <div class="row"><div><label>Data</label><input type="date" id="sDate" value="${today()}"></div><div><label>Minutos líquidos</label><input type="number" id="sMin" min="0" value="${p.min??50}"></div>
    <div><label>Tipo</label><select id="sTipo">${[['estudo','Estudo'],['questoes','Só questões'],['revisao','Revisão programada']].map(([v,n])=>`<option value="${v}" ${tipo===v?'selected':''}>${n}</option>`).join('')}</select></div></div>
-   <div class="row" style="margin-top:10px"><div><label>Disciplina</label><select id="sDisc" onchange="document.getElementById('sTop').innerHTML=topicOpts(this.value,nextTopic(this.value)||this.value+'-0')">${discOpts(k)}</select></div></div>
+   <div class="row" style="margin-top:10px"><div><label>Disciplina</label><select id="sDisc" onchange="document.getElementById('sTop').innerHTML=topicOpts(this.value,focus(this.value).id)">${discOpts(k)}</select></div></div>
    <div style="margin-top:10px"><label>Tópico</label><select id="sTop">${topicOpts(k,tp)}</select></div>
    <div class="row" style="margin-top:10px"><div><label>✔ Questões certas</label><input type="number" id="sC" min="0" value="0"></div><div><label>✘ Questões erradas</label><input type="number" id="sE" min="0" value="0"></div></div>
    <div style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sDone" style="width:auto" ${S.topics[tp].st===2?'checked disabled':''}> Terminei a teoria deste tópico (entra na revisão espaçada: 1-7-15-30-60-120 dias)</label>
@@ -598,9 +609,9 @@ V.ciclo=()=>{
    <p class="muted">Ciclo de ${fmtMin(tot)} (≈ ${S.config.diasCiclo} dias de ${S.config.horasDia}h, reservando ${S.config.reserva}% do dia para revisões). Você estuda as disciplinas <b>na ordem</b>; ao bater a cota de uma, segue para a próxima. Não importa o dia da semana: se faltar um dia, o ciclo simplesmente continua de onde parou.</p>
    <div style="margin:10px 0">${bar(100*dn/tot,'#4c9a5a')}<div class="muted">${fmtMin(dn)} de ${fmtMin(tot)} cumpridos</div></div>
    <table><tr><th>#</th><th>Disciplina</th><th class="hm">Itens na prova</th><th>Cota</th><th style="width:28%">Progresso no ciclo</th><th class="hm">Próximo tópico</th><th></th></tr>
-   ${o.map((x,i)=>{const d=DM[x.k],tp=nextTopic(x.k),st=dStats(x.k);return `<tr class="${x.k===nx?'prox':''}"><td>${i+1}</td><td><b>${d.n}</b><div class="muted">Bloco ${d.b} · acerto ${st.acc??'—'}${st.acc!=null?'%':''}</div></td><td class="hm">${d.w}</td><td>${fmtMin(x.q)}</td><td>${bar(100*x.done/x.q,x.done>=x.q?'#4c9a5a':'')}<div class="muted">${fmtMin(x.done)}${x.done>=x.q?' ✔':''}</div></td><td class="hm" style="font-size:12.5px">${tp?esc(tName(tp)):'<i>só questões/revisão</i>'}</td><td><button class="btn sm" onclick="startFor('${tp||x.k+'-0'}','estudo')">Estudar</button></td></tr>`}).join('')}
+   ${o.map((x,i)=>{const d=DM[x.k],f=focus(x.k),tp=f.id,st=dStats(x.k);return `<tr class="${x.k===nx?'prox':''}"><td>${i+1}</td><td><b>${d.n}</b><div class="muted">Bloco ${d.b} · acerto ${st.acc??'—'}${st.acc!=null?'%':''}</div></td><td class="hm">${d.w}</td><td>${fmtMin(x.q)}</td><td>${bar(100*x.done/x.q,x.done>=x.q?'#4c9a5a':'')}<div class="muted">${fmtMin(x.done)}${x.done>=x.q?' ✔':''}</div></td><td class="hm" style="font-size:12.5px">${focusHtml(f)}</td><td><button class="btn sm" onclick="startFor('${tp}','${f.tipo}')">${f.tipo==='estudo'?'Estudar':'Questões'}</button></td></tr>`}).join('')}
    </table>
-   <div class="tip"><b>Ciclo adaptativo:</b> a cota parte do peso de cada disciplina na prova e se ajusta ao seu desempenho (com 10+ questões): acerto <span class="neg">abaixo de 60%</span> recebe +35% de tempo; 60–74%, +15%; 85% ou mais, −20%. Disciplina com teoria toda concluída fica com cota reduzida (só questões).</div>
+   <div class="tip"><b>Ciclo adaptativo:</b> a cota parte do peso de cada disciplina na prova e se ajusta ao seu desempenho (com 10+ questões): acerto <span class="neg">abaixo de 60%</span> recebe +35% de tempo; 60–74%, +15%; 85% ou mais, −20%. Disciplina com teoria toda concluída fica com cota reduzida e o app indica <b>em qual assunto</b> fazer as questões: primeiro os que têm revisão vencida, menos questões feitas ou menor acerto — sem repetir um assunto já praticado no mesmo ciclo.</div>
    <div class="tip"><b>Por que essa ordem?</b> ela <span class="term">intercala</span> tipos de conteúdo (linguagem → lei → cálculo → lei…). Alternar assuntos dá a sensação de render menos, mas a pesquisa sobre <span class="term">prática intercalada</span> mostra retenção maior do que estudar uma matéria em bloco.</div>
    <button class="btn sm" onclick="if(confirm('Gerar um novo ciclo com base no que você já estudou? (as cotas são recalculadas pelo seu progresso e acerto atuais)')){S.cycle={n:S.cycle.n+1,done:{},inicio:today()};save();render();toast('Ciclo nº '+S.cycle.n+' gerado')}">Gerar novo ciclo</button>
    <button class="btn sec sm" onclick="if(confirm('Zerar o progresso do ciclo atual?')){S.cycle.done={};save();render()}">Reiniciar ciclo atual</button>
