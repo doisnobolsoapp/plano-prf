@@ -1,5 +1,8 @@
 # Plano PRF — Ciclo de Estudos
 
+> Desde 10/12/2026 a página principal é o **Mini ciclo PRF** (edital verticalizado PRFP, ciclo, revisões, cronômetro e backup).
+> A versão anterior continua em `/anterior/` (mesmos dados salvos no navegador).
+
 App de estudos (PWA) — funciona offline e pode ser instalado na tela inicial do celular.
 
 Arquivos: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`.
