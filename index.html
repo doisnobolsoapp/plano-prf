@@ -47,7 +47,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t td,table.t th
 
 .grp{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#eef3fb;border-left:4px solid #003785;border-radius:6px;padding:8px 10px;margin:10px 0 2px;font-size:13px}.grp span{color:#5a6678;font-size:12px;white-space:nowrap}.top.par{margin-left:8px}
 </style></head><body>
-<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet · v10 (10/12)</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
+<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet · v11 (10/12)</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
 <main id="app"></main><div id="toast" role="status"></div><div id="modal"></div>
 <nav><button data-tab="ciclo"><i>🎯</i>Ciclo</button><button data-tab="rev"><i>🔁</i>Revisões</button><button data-tab="edital"><i>📚</i>Edital</button><button data-tab="stats"><i>📊</i>Estatísticas</button><button data-tab="dados"><i>⚙️</i>Dados</button></nav>
 <script>
@@ -618,7 +618,7 @@ function seed() {
       q: { total: t[3], ac: t[4], er: t[5] }, revs: [] })) })),
     ciclo: null, ciclosFeitos: 0, sessoes: []
   };
-  aplicarFatias(S); ajusteCTB90(S);
+  aplicarFatias(S); ajusteCTB90(S); zerarCiclo10(S);
   return S;
 }
 
@@ -697,6 +697,12 @@ function ajusteCTB90(S) {
   S.ajustes.ctb90 = true;
   limparMetasObsoletas(S);
   return k;
+}
+// Ajuste único (10/12): apaga o ciclo atual para o aluno gerar um novo, como no primeiro acesso. Edital, questões e revisões ficam.
+function zerarCiclo10(S) {
+  S.ajustes = S.ajustes || {};
+  if (S.ajustes.ciclo10dez) return false;
+  S.ajustes.ciclo10dez = true; S.ciclo = null; S.ciclosFeitos = 0; return true;
 }
 // Troca metas pendentes de teoria cujo assunto já foi concluído por outras sugestões do planejador.
 function limparMetasObsoletas(S) {
@@ -861,7 +867,7 @@ function agendarIniciais(S) {
 }
 // ===== Estado, timer e interface =====
 let fatiadas = 0; let S = carregar(); let aba = 'ciclo'; let storageOk = true;
-function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); ajusteCTB90(o); limparMetasObsoletas(o); return o; } } } catch (e) {} return seed(); }
+function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); ajusteCTB90(o); zerarCiclo10(o); limparMetasObsoletas(o); return o; } } } catch (e) {} return seed(); }
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; aviso('Não foi possível salvar neste navegador. Exporte um backup em "Dados".'); } }
 let T = (() => { try { return JSON.parse(localStorage.getItem(KEY + '-timer')) || { run: false, start: 0, acc: 0, metaId: null }; } catch (e) { return { run: false, start: 0, acc: 0, metaId: null }; } })();
 const salvaT = () => { try { localStorage.setItem(KEY + '-timer', JSON.stringify(T)); } catch (e) {} };
