@@ -47,7 +47,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t td,table.t th
 
 .grp{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#eef3fb;border-left:4px solid #003785;border-radius:6px;padding:8px 10px;margin:10px 0 2px;font-size:13px}.grp span{color:#5a6678;font-size:12px;white-space:nowrap}.top.par{margin-left:8px}
 </style></head><body>
-<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
+<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet · v10 (10/12)</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
 <main id="app"></main><div id="toast" role="status"></div><div id="modal"></div>
 <nav><button data-tab="ciclo"><i>🎯</i>Ciclo</button><button data-tab="rev"><i>🔁</i>Revisões</button><button data-tab="edital"><i>📚</i>Edital</button><button data-tab="stats"><i>📊</i>Estatísticas</button><button data-tab="dados"><i>⚙️</i>Dados</button></nav>
 <script>
@@ -694,7 +694,19 @@ function ajusteCTB90(S) {
     const [, f] = faixaDe_(t);
     if (f && numArt(f) <= 90 && !t.teoria) { t.teoria = true; t.teoriaEm = hoje(); if (!pendente(t)) agendar(t, 3 + Math.floor(k / 3), 'espacada'); k++; }
   }
-  S.ajustes.ctb90 = true; return k;
+  S.ajustes.ctb90 = true;
+  limparMetasObsoletas(S);
+  return k;
+}
+// Troca metas pendentes de teoria cujo assunto já foi concluído por outras sugestões do planejador.
+function limparMetasObsoletas(S) {
+  const c = S.ciclo; if (!c) return 0;
+  const obs = c.metas.filter((m) => m.status !== 'concluida' && m.tipo === 'teoria' && achar(S, m.topId)?.t.teoria);
+  if (!obs.length) return 0;
+  const usados = new Set(c.metas.filter((m) => !obs.includes(m)).map((m) => m.topId));
+  const novas = gerarMetas(S).filter((m) => !usados.has(m.topId) && m.tipo !== 'revisao' && m.tipo !== 'reforco');
+  for (const m of obs) { const i = c.metas.indexOf(m), nv = novas.shift(); if (nv) c.metas[i] = nv; else c.metas.splice(i, 1); }
+  return obs.length;
 }
 
 // Régua única: <10 questões = amostra insuficiente; <60 insuficiente; 60–69 reforço; 70–89 domínio; ≥90 alto.
@@ -849,7 +861,7 @@ function agendarIniciais(S) {
 }
 // ===== Estado, timer e interface =====
 let fatiadas = 0; let S = carregar(); let aba = 'ciclo'; let storageOk = true;
-function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); ajusteCTB90(o); return o; } } } catch (e) {} return seed(); }
+function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); ajusteCTB90(o); limparMetasObsoletas(o); return o; } } } catch (e) {} return seed(); }
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; aviso('Não foi possível salvar neste navegador. Exporte um backup em "Dados".'); } }
 let T = (() => { try { return JSON.parse(localStorage.getItem(KEY + '-timer')) || { run: false, start: 0, acc: 0, metaId: null }; } catch (e) { return { run: false, start: 0, acc: 0, metaId: null }; } })();
 const salvaT = () => { try { localStorage.setItem(KEY + '-timer', JSON.stringify(T)); } catch (e) {} };
