@@ -47,7 +47,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t td,table.t th
 
 .grp{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#eef3fb;border-left:4px solid #003785;border-radius:6px;padding:8px 10px;margin:10px 0 2px;font-size:13px}.grp span{color:#5a6678;font-size:12px;white-space:nowrap}.top.par{margin-left:8px}
 </style></head><body>
-<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet · v12 (10/12)</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
+<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet · v13 (10/12)</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
 <main id="app"></main><div id="toast" role="status"></div><div id="modal"></div>
 <nav><button data-tab="ciclo"><i>🎯</i>Ciclo</button><button data-tab="rev"><i>🔁</i>Revisões</button><button data-tab="erros"><i>📓</i>Erros</button><button data-tab="edital"><i>📚</i>Edital</button><button data-tab="stats"><i>📊</i>Estatísticas</button><button data-tab="dados"><i>⚙️</i>Dados</button></nav>
 <script>
@@ -133,6 +133,894 @@ const SEED = [
   ['Lei nº 13.675/2018', '', 0, 0, 0, 0],
   ['Lei nº 13.869/2019', '', 0, 0, 0, 0]
  ]}
+];
+// Snapshot do Estude Certo (app web) lido em 10/12/2026
+const WEB = [
+{
+"id": "pt",
+"nome": "Língua Portuguesa",
+"topicos": [
+[
+"Compreensão e interpretação de textos de gêneros variados",
+"",
+1,
+42,
+26,
+16,
+"2026-11-30"
+],
+[
+"Reconhecimento de tipos e gêneros textuais",
+"",
+1,
+45,
+37,
+8,
+"2026-11-19"
+],
+[
+"Domínio da ortografia oficial",
+"",
+1,
+56,
+46,
+10,
+"2026-12-06"
+],
+[
+"Domínio dos mecanismos de coesão textual",
+"4.1 Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual · 4.2 Emprego de tempos e modos verbais",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Domínio da estrutura morfossintática do período",
+"5.1 Emprego das classes de palavras · 5.2 Relações de coordenação entre orações e entre termos da oração · 5.3 Relações de subordinação entre orações e entre termos da oração · 5.4 Emprego dos sinais de pontuação · 5.5 Concordância verbal e nominal · 5.6 Regência verbal e nominal · 5.7 Emprego do sinal indicativo de crase · 5.8 Colocação dos pronomes átonos",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Reescrita de frases e parágrafos do texto",
+"6.1 Significação das palavras · 6.2 Substituição de palavras ou de trechos de texto · 6.3 Reorganização da estrutura de orações e de períodos do texto · 6.4 Reescrita de textos de diferentes gêneros e níveis de formalidade",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Correspondência oficial (conforme Manual de Redação da Presidência da República)",
+"7.1 Aspectos gerais da redação oficial · 7.2 Finalidade dos expedientes oficiais · 7.3 Adequação da linguagem ao tipo de documento · 7.4 Adequação do formato do texto ao gênero",
+1,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "transito",
+"nome": "Legislação de Trânsito",
+"topicos": [
+[
+"Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020",
+"",
+0,
+40,
+40,
+0,
+"2026-11-05"
+],
+[
+"Lei nº 5.970/1973",
+"",
+1,
+26,
+21,
+5,
+"2026-11-29"
+]
+]
+},
+{
+"id": "rlm",
+"nome": "Raciocínio Lógico-Matemático",
+"topicos": [
+[
+"Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares",
+"",
+1,
+4,
+3,
+1,
+"2026-11-09"
+],
+[
+"Noção de função",
+"2.1 Análise gráfica · 2.2 Funções afim, quadrática, exponencial e logarítmica · 2.3 Aplicações",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Taxas de variação de grandezas",
+"3.1 Razão e proporção com aplicações · 3.2 Regra de três simples e composta",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Porcentagem",
+"",
+1,
+6,
+4,
+2,
+"2026-12-06"
+],
+[
+"Regularidades e padrões em sequências",
+"5.1 Sequências numéricas · 5.2 Progressão aritmética e progressão geométrica",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Noções básicas de contagem, probabilidade e estatística",
+"",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Descrição e análise de dados",
+"7.1 Leitura e interpretação de tabelas e gráficos apresentados em diferentes linguagens e representações · 7.2 Cálculo de médias e análise de desvios de conjuntos de dados",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Noções básicas de teoria dos conjuntos",
+"",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Análise e interpretação de diferentes representações de figuras planas, como desenhos, mapas e plantas",
+"9.1 Utilização de escalas · 9.2 Visualização de figuras espaciais em diferentes posições · 9.3 Representações bidimensionais de projeções, planificações e cortes",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Métrica",
+"10.1 Áreas e volumes · 10.2 Estimativas",
+0,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "fisica",
+"nome": "Física",
+"topicos": [
+[
+"Cinemática escalar, cinemática vetorial",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Movimento circular",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Leis de Newton e suas aplicações",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Trabalho",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Potência",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Energia cinética, energia potencial, atrito",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Conservação de energia e suas transformações",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Quantidade de movimento e conservação da quantidade de movimento, impulso",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Colisões",
+"",
+0,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "etica",
+"nome": "Ética e Cidadania",
+"topicos": [
+[
+"Ética e moral",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Ética, princípios e valores",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Ética e função pública: integridade",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Ética no setor público",
+"4.1 Princípios da Administração Pública: moralidade (art. 37 da CF) · 4.2 Deveres dos servidores públicos: moralidade administrativa (Lei nº 8.112/1990, art. 116, IX) · 4.3 Política de governança da administração pública federal (Decreto nº 9.203/2017) · 4.4 Promoção da ética e de regras de conduta para servidores · 4.5 Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (Decreto nº 1.171/1994) · 4.6 Sistema de Gestão da Ética do Poder Executivo Federal e Comissões de Ética (Decreto nº 6.029/2007) · 4.7 Código de Conduta da Alta Administração Federal (Exposição de Motivos nº 37/2000)",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Ética e democracia: exercício da cidadania",
+"5.1 Promoção da transparência ativa e do acesso à informação (Lei nº 12.527/2011 e Decreto nº 7.724/2012) · 5.2 Tratamento de conflitos de interesses e nepotismo (Lei nº 12.813/2013 e Decreto nº 7.203/2010)",
+0,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "geopol",
+"nome": "Geopolítica",
+"topicos": [
+[
+"O Brasil político: nação e território",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Organização do Estado Brasileiro",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"A divisão inter-regional do trabalho e da produção no Brasil",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"A estrutura urbana brasileira e as grandes metrópoles",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Distribuição espacial da população no Brasil e movimentos migratórios internos",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Integração entre indústria e estrutura urbana e setor agrícola no Brasil",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Rede de transporte no Brasil: modais e principais infraestruturas",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"A integração do Brasil ao processo de internacionalização da economia",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Geografia e gestão ambiental",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Macrodivisão natural do espaço brasileiro: biomas, domínios e ecossistemas",
+"",
+0,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "ingles",
+"nome": "Língua Estrangeira (Inglês ou Espanhol)",
+"topicos": [
+[
+"Língua Espanhola",
+"1.1 Compreensão de texto escrito em língua espanhola",
+0,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "info",
+"nome": "Informática",
+"topicos": [
+[
+"Conceito de internet e intranet",
+"",
+1,
+21,
+19,
+2,
+"2026-11-04"
+],
+[
+"Conceitos e modos de utilização de tecnologias, ferramentas, aplicativos e procedimentos associados a internet/intranet",
+"2.1 Ferramentas e aplicativos comerciais de navegação, de correio eletrônico, de grupos de discussão, de busca, de pesquisa, de redes sociais e ferramentas colaborativas · 2.2 Noções de sistema operacional (ambiente Windows) · 2.3 Acesso a distância a computadores, transferência de informação e arquivos, aplicativos de áudio, vídeo e multimídia",
+1,
+24,
+17,
+7,
+"2026-11-03"
+],
+[
+"Transformação digital",
+"3.1 Internet das coisas (IoT) · 3.2 Big data · 3.3 Inteligência artificial",
+1,
+44,
+34,
+10,
+"2026-12-02"
+],
+[
+"Conceitos de proteção e segurança",
+"4.1 Noções de vírus, worms, phishing e pragas virtuais · 4.2 Aplicativos para segurança (antivírus, firewall, anti-spyware, VPN, etc.)",
+1,
+61,
+45,
+16,
+"2026-12-02"
+],
+[
+"Computação na nuvem (cloud computing)",
+"",
+1,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "dadm",
+"nome": "Direito Administrativo",
+"topicos": [
+[
+"Noções de organização administrativa",
+"1.1 Centralização, descentralização, concentração e desconcentração · 1.2 Administração direta e indireta · 1.3 Autarquias, fundações, empresas públicas e sociedades de economia mista",
+1,
+125,
+101,
+24,
+"2026-12-06"
+],
+[
+"Ato administrativo",
+"2.1 Conceito, requisitos, atributos, classificação e espécies",
+1,
+26,
+22,
+4,
+"2026-11-15"
+],
+[
+"Agentes públicos",
+"3.1 Legislação pertinente · 3.2 Lei nº 8.112/1990 e suas alterações · 3.3 Disposições constitucionais aplicáveis · 3.4 Disposições doutrinárias · 3.5 Conceito · 3.6 Espécies · 3.7 Cargo, emprego e função pública · 3.8 Carreira de policial rodoviário federal · 3.9 Lei nº 9.654/1998 e suas alterações (carreira de PRF) · 3.10 Lei nº 12.855/2013 (indenização fronteiras) · 3.11 Lei nº 13.712/2018 (indenização PRF) · 3.12 Decreto nº 8.282/2014 (carreira de PRF)",
+1,
+44,
+33,
+11,
+"2026-11-19"
+],
+[
+"Poderes administrativos",
+"4.1 Hierárquico, disciplinar, regulamentar e de polícia · 4.2 Uso e abuso do poder",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Licitação",
+"5.1 Princípios · 5.2 Contratação direta: dispensa e inexigibilidade · 5.3 Modalidades · 5.4 Tipos · 5.5 Procedimento",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Controle da Administração Pública",
+"6.1 Controle exercido pela Administração Pública · 6.2 Controle judicial · 6.3 Controle legislativo",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Responsabilidade civil do Estado",
+"7.1 Responsabilidade civil do Estado no direito brasileiro · 7.2 Responsabilidade por ato comissivo do Estado · 7.3 Responsabilidade por omissão do Estado · 7.4 Requisitos para a demonstração da responsabilidade do Estado · 7.5 Causas excludentes e atenuantes da responsabilidade do Estado",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Regime jurídico-administrativo",
+"8.1 Princípios expressos e implícitos da Administração Pública",
+1,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "dconst",
+"nome": "Direito Constitucional",
+"topicos": [
+[
+"Poder constituinte",
+"1.1 Fundamentos do poder constituinte · 1.2 Poder constituinte originário e derivado · 1.3 Reforma e revisão constitucionais · 1.4 Limitação do poder de revisão · 1.5 Emendas à Constituição",
+1,
+230,
+177,
+53,
+"2026-12-06"
+],
+[
+"Fundamentos constitucionais dos direitos e deveres fundamentais",
+"2.1 Direitos e deveres individuais e coletivos · 2.2 Direito à vida, à liberdade, à igualdade, à segurança e à propriedade · 2.3 Direitos sociais, nacionalidade, cidadania e direitos políticos · 2.4 Garantias constitucionais individuais · 2.5 Garantias dos direitos coletivos, sociais e políticos · 2.6 Remédios constitucionais",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Poder Executivo",
+"3.1 Forma e sistema de governo · 3.2 Chefia de Estado e chefia de governo · 3.3 Atribuições e responsabilidades do presidente da República · 3.4 Da União: bens e competências (arts. 20 a 24 da CF)",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Defesa do Estado e das instituições democráticas",
+"4.1 Forças Armadas (art. 142, CF) · 4.2 Segurança pública (art. 144 da CF) · 4.3 Organização da segurança pública · 4.4 Atribuições constitucionais da Polícia Rodoviária Federal",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Ordem social",
+"5.1 Base e objetivos da ordem social · 5.2 Seguridade social · 5.3 Meio ambiente · 5.4 Família, criança, adolescente, idoso, índio",
+1,
+15,
+9,
+6,
+"2026-11-24"
+]
+]
+},
+{
+"id": "dpenal",
+"nome": "Direito Penal",
+"topicos": [
+[
+"Princípios básicos",
+"",
+1,
+106,
+84,
+22,
+"2026-11-17"
+],
+[
+"Aplicação da lei penal",
+"2.1 Lei penal no tempo · 2.2 Tempo do crime · 2.3 Conflito de leis penais no tempo · 2.4 Lei penal no espaço · 2.5 Lugar do crime · 2.6 Territorialidade · 2.7 Extraterritorialidade",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Tipicidade",
+"3.1 Crime doloso e crime culposo · 3.2 Erro de tipo · 3.3 Crime consumado e tentado · 3.4 Crime impossível · 3.5 Punibilidade e causas de extinção",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Ilicitude",
+"4.1 Causas de exclusão da ilicitude · 4.2 Excesso punível",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Culpabilidade",
+"5.1 Causas de exclusão da culpabilidade · 5.2 Imputabilidade · 5.3 Erro de proibição",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Crimes",
+"6.1 Crimes contra a pessoa · 6.2 Crimes contra o patrimônio · 6.3 Crimes contra a dignidade sexual · 6.4 Crimes contra a incolumidade pública · 6.5 Crimes contra a fé pública · 6.6 Crimes contra a Administração Pública",
+0,
+140,
+111,
+29,
+"2026-12-08"
+]
+]
+},
+{
+"id": "dpp",
+"nome": "Direito Processual Penal",
+"topicos": [
+[
+"Ação penal",
+"1.1 Conceito · 1.2 Características · 1.3 Espécies · 1.4 Condições",
+1,
+90,
+71,
+19,
+"2026-11-09"
+],
+[
+"Termo Circunstanciado de Ocorrência (Lei nº 9.099/1995)",
+"2.1 Atos processuais: forma, lugar e tempo",
+1,
+52,
+43,
+9,
+"2026-11-29"
+],
+[
+"Prova",
+"3.1 Conceito, objeto, classificação · 3.2 Preservação de local de crime · 3.3 Requisitos e ônus da prova · 3.4 Provas ilícitas · 3.5 Meios de prova: pericial, interrogatório, confissão, perguntas ao ofendido, testemunhas, reconhecimento de pessoas e coisas, acareação, documentos, indícios · 3.6 Busca e apreensão: pessoal, domiciliar, requisitos, restrições, horários",
+1,
+80,
+61,
+19,
+"2026-11-18"
+],
+[
+"Prisão",
+"4.1 Conceito, formalidades, espécies e mandado de prisão e cumprimento · 4.2 Prisão em flagrante",
+1,
+41,
+28,
+13,
+"2026-11-20"
+],
+[
+"Identificação Criminal (art. 5º, LVIII, da Constituição Federal e art. 3º da Lei nº 12.037/2009)",
+"",
+1,
+37,
+31,
+6,
+"2026-12-06"
+],
+[
+"Diligências Investigatórias (art. 6º e 13 do CPP)",
+"",
+1,
+48,
+37,
+11,
+"2026-12-08"
+]
+]
+},
+{
+"id": "legesp",
+"nome": "Legislação Especial",
+"topicos": [
+[
+"Lei nº 5.553/1968 e Lei nº 12.037/2009",
+"",
+1,
+138,
+114,
+24,
+"2026-12-02"
+],
+[
+"Lei nº 8.069/1990 e suas alterações",
+"",
+0,
+17,
+15,
+2,
+"2026-12-08"
+],
+[
+"Lei nº 8.072/1990 e suas alterações",
+"",
+1,
+39,
+31,
+8,
+"2026-12-06"
+],
+[
+"Decreto nº 1.655/1995 e art. 47 do Decreto nº 9.662/2019",
+"",
+1,
+24,
+22,
+2,
+"2026-12-08"
+],
+[
+"Lei nº 9.099/1995 e suas alterações",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Lei nº 9.455/1997 e suas alterações",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Lei nº 9.605/1998 e suas alterações: Capítulos III e V",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Lei nº 10.826/2003 e suas alterações: Capítulo IV",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Lei nº 11.343/2006 e suas alterações",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Lei nº 12.850/2013 e suas alterações",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Lei nº 13.675/2018",
+"",
+0,
+0,
+0,
+0,
+""
+],
+[
+"Lei nº 13.869/2019",
+"",
+0,
+0,
+0,
+0,
+""
+]
+]
+},
+{
+"id": "dh",
+"nome": "Direitos Humanos",
+"topicos": [
+[
+"Direitos humanos na Constituição Federal",
+"1.1 A Constituição Federal e os tratados internacionais de direitos humanos",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Declaração Universal dos Direitos Humanos",
+"",
+1,
+0,
+0,
+0,
+""
+],
+[
+"Convenção Americana sobre Direitos Humanos (Decreto nº 678/1992)",
+"",
+1,
+0,
+0,
+0,
+""
+]
+]
+}
 ];
 // Gerado por gen_fatias.py — leis divididas em metas (capítulo/seção, artigos inteiros, ~16 artigos por meta)
 const FATIAS = {
@@ -967,9 +1855,71 @@ function recomendacaoSimulado(S, sim) {
   const f = sim.itens.map((i) => ({ i, p: Math.round(i.ac / (i.ac + i.er) * 100), d: S.disciplinas.find((x) => x.id === i.discId) })).sort((a, b) => a.p - b.p);
   return f.filter((x) => x.p < 70).slice(0, 3).map((x) => `${x.d?.nome} (${x.p}%)`);
 }
+// ===== Importação do snapshot do Estude Certo (app web, lido em 10/12/2026) =====
+const WEB_DISC_EXTRA = { etica: [1, 4], geopol: [4, 0], ingles: [4, 2], dh: [4, 0] }; // questões do total da disciplina sem assunto na tela
+const WEB_REVS = [ // [discId, nº do assunto (1..), dias de atraso (>0) ou dias até a próxima (<0), nº da próxima revisão]
+  ['dadm', 3, 16, 1], ['pt', 1, 11, 2], ['info', 1, 15, 1], ['transito', 1, 14, 1, 'p1'], ['legesp', 1, 14, 4], ['pt', 2, 11, 2], ['dadm', 1, 8, 2],
+  ['dpenal', 1, 8, 3], ['rlm', 4, 6, 1], ['dconst', 1, 7, 3], ['dpp', 3, 7, 2], ['dpenal', 6, 6, 1], ['rlm', 5, 4, 1], ['info', 3, 3, 3],
+  ['transito', 2, 3, 2], ['dpp', 6, 1, 2], ['rlm', 3, 1, 1],
+  ['legesp', 3, -1, 2], ['legesp', 2, -1, 1], ['pt', 3, -2, 2], ['info', 4, -3, 2], ['dpp', 5, -3, 2], ['dpp', 2, -4, 2], ['legesp', 4, -5, 2]
+];
+const WEB_ERROS = [ // assuntos em aberto no Caderno de Erros do app web
+  ['dconst', 5, 12, 18, 'Ordem social — 60% (12 erros / 18 acertos), reincidente 2ª vez'],
+  ['pt', 1, 27, 43, 'Compreensão e interpretação — 61% (27 erros / 43 acertos), reincidente 3ª vez'],
+  ['rlm', 4, 4, 8, 'Porcentagem — 67% (4 erros / 8 acertos), reincidente 2ª vez']
+];
+const WEB_SESSOES = [ // [data, minutos, acertos, erros] — últimos 30 dias (11/11 a 08/12)
+  ['2026-11-11', 58, 63, 20], ['2026-11-12', 10, 16, 9], ['2026-11-15', 116, 82, 26], ['2026-11-16', 48, 30, 11], ['2026-11-17', 82, 82, 19], ['2026-11-18', 79, 51, 11],
+  ['2026-11-19', 125, 101, 30], ['2026-11-20', 15, 11, 4], ['2026-11-21', 1, 8, 1], ['2026-11-23', 69, 9, 6], ['2026-11-24', 148, 100, 33], ['2026-11-25', 40, 0, 0],
+  ['2026-11-26', 30, 0, 0], ['2026-11-27', 30, 0, 0], ['2026-11-29', 107, 62, 23], ['2026-11-30', 40, 10, 0], ['2026-12-02', 230, 104, 34], ['2026-12-03', 40, 0, 0],
+  ['2026-12-04', 27, 0, 0], ['2026-12-06', 247, 126, 32], ['2026-12-07', 30, 0, 0], ['2026-12-08', 111, 89, 12]
+];
+const WEB_SIMULADO = { data: '2026-11-29', nome: 'Resolução prova PRF 2021 (Cebraspe)', itens: [
+  ['etica', 1, 4], ['pt', 8, 6], ['rlm', 1, 0], ['transito', 13, 6], ['ingles', 4, 2], ['dadm', 4, 2], ['dconst', 3, 1], ['info', 5, 1], ['legesp', 5, 1], ['geopol', 4, 0], ['dh', 4, 0], ['dpenal', 5, 0], ['dpp', 5, 0]
+].map(([discId, ac, er]) => ({ discId, ac, er })) };
+
+function seedWeb() {
+  const ref = '2026-12-10';
+  const S = {
+    v: 1, criado: hoje(), ultimoBackup: null, cfg: { tamanho: 10, metaMin: 40 },
+    disciplinas: WEB.map((d) => ({ id: d.id, nome: d.nome, peso: 1, sequencial: true, topicos: d.topicos.map((t, i) => ({
+      id: `${d.id}-${i + 1}`, n: i + 1, titulo: t[0], sub: t[1], teoria: !!t[2], teoriaEm: t[2] ? (t[6] && t[6].length > 5 ? t[6] : ref) : null,
+      q: { total: t[3], ac: t[4], er: t[5] }, revs: [] })) })),
+    ciclo: null, ciclosFeitos: 7, sessoes: [], erros: [], simulados: [], ajustes: { web: ref }
+  };
+  for (const [id, [ac, er]] of Object.entries(WEB_DISC_EXTRA)) { const t = S.disciplinas.find((x) => x.id === id).topicos[0]; if (!t.q.total) t.q = { total: ac + er, ac, er }; }
+  const ajusta = (t) => t;
+  const rev = (t, atraso, ord) => { const dias = [3, 7, 15, 30, 60][Math.min(ord, 5) - 1]; t.revs.push({ id: uid(), data: addDias(hoje(), -atraso), dias, tipo: 'espacada', feita: false, feitaEm: null, faixa: null }); };
+  const alvos = [];
+  for (const [did, n, atraso, ord, parte] of WEB_REVS) {
+    const t = S.disciplinas.find((x) => x.id === did)?.topicos[n - 1]; if (!t || t.revs.some((r) => !r.feita)) continue;
+    rev(t, atraso, ord); if (parte) alvos.push([t.id + parte, atraso, ord]);
+  }
+  aplicarFatias(S);
+  // CTB: a revisão atrasada é do Cap. I (parte 1); as demais teorias até o art. 90 recebem a 1ª revisão (3 dias)
+  const p1 = S.disciplinas.find((x) => x.id === 'transito').topicos.find((x) => x.id === 'transito-1p1');
+  if (p1) { p1.teoria = true; p1.teoriaEm = '2026-11-05'; rev(p1, 14, 1); }
+  S.ajustes.ctb90 = false; ajusteCTB90(S);
+  S.ajustes.ciclo10dez = true;
+  const sess = WEB_SESSOES.map(([data, min, ac, er]) => ({ id: uid(), data, min, discId: '', topId: '', tipo: 'questoes', ac, er, metaId: null, importado: true }));
+  S.sessoes = sess;
+  for (const [did, n, er, ac, nota] of WEB_ERROS) {
+    const f = S.disciplinas.find((x) => x.id === did)?.topicos[n - 1]; if (!f) continue;
+    S.erros.push({ id: uid(), data: ref, discId: did, topId: f.id, motivo: 'Confundi conceitos', nota: 'Importado do app web: ' + nota, passo: 0, prox: hoje(), dominado: false, hist: [] });
+  }
+  S.simulados.push({ id: uid(), ...WEB_SIMULADO });
+  normalizar(S);
+  for (const d of S.disciplinas) d.sequencial = true;
+  return S;
+}
+// Importa o snapshot sem perder o que já havia: guarda uma cópia do estado atual em outra chave do navegador.
+function importarWeb(atual) {
+  try { localStorage.setItem(KEY + '-antes-web', JSON.stringify(atual)); } catch (e) {}
+  return seedWeb();
+}
 // ===== Estado, timer e interface =====
 let fatiadas = 0; let S = carregar(); let aba = 'ciclo'; let storageOk = true;
-function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); normalizar(o); ajusteCTB90(o); zerarCiclo10(o); limparMetasObsoletas(o); return o; } } } catch (e) {} return seed(); }
+function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); normalizar(o); ajusteCTB90(o); zerarCiclo10(o); limparMetasObsoletas(o); if (!o.ajustes?.web && !(o.sessoes||[]).length && !o.ciclo) return importarWeb(o); return o; } } } catch (e) {} return seedWeb(); }
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; aviso('Não foi possível salvar neste navegador. Exporte um backup em "Dados".'); } }
 let T = (() => { try { return JSON.parse(localStorage.getItem(KEY + '-timer')) || { run: false, start: 0, acc: 0, metaId: null }; } catch (e) { return { run: false, start: 0, acc: 0, metaId: null }; } })();
 const salvaT = () => { try { localStorage.setItem(KEY + '-timer', JSON.stringify(T)); } catch (e) {} };
@@ -1075,6 +2025,7 @@ function vDados() {
   <div class="card"><h2>Backup</h2><p class="mut sm">Seus dados ficam só neste navegador. ${S.ultimoBackup ? 'Último backup: ' + fmt(S.ultimoBackup) + '.' : '<b>Ainda sem backup.</b>'} Exporte de vez em quando e, quando o Estude Certo voltar, use o arquivo para conferir o que estudou aqui.</p>
   <div class="row wrap"><button class="btn" data-act="exporta">Exportar backup</button><button class="btn o" data-act="importa">Importar backup</button></div><input type="file" id="arq" accept="application/json" style="display:none"></div>
   <div class="card"><h2>Versão anterior</h2><p class="mut sm">O app que estava neste endereço continua disponível, com os dados que você tinha salvo nele.</p><a class="btn o" href="anterior/" style="display:inline-block;text-decoration:none">Abrir versão anterior</a></div>
+  <div class="card"><h2>Dados do Estude Certo (app web)</h2><p class="mut sm">Cópia do seu desempenho em 10/12/2026: 14 disciplinas, assuntos concluídos, questões, revisões agendadas, caderno de erros, sessões dos últimos 30 dias e o simulado PRF 2021. Os pesos das disciplinas não estavam definidos no app web.</p><button class="btn o" data-act="importaWeb">Reimportar dados do app web</button></div>
   <div class="card"><h2>Recomeçar</h2><p class="mut sm">Volta ao edital do PDF (teoria e questões como estavam), apagando ciclo, revisões e sessões feitas aqui.</p><button class="btn r" data-act="reset">Restaurar dados do PDF</button></div>`;
 }
 
@@ -1177,6 +2128,7 @@ const ACTS = {
   cfg: () => { S.cfg.tamanho = Math.min(16, Math.max(4, num('c-n') || 10)); S.cfg.metaMin = Math.min(120, Math.max(15, num('c-m') || 40)); salvar(); aviso('✓ Ajustes salvos'); },
   exporta: () => { const b = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `estude-certo-mini-${hoje()}.json`; a.click(); S.ultimoBackup = hoje(); salvar(); render(); },
   importa: () => $('arq').click(),
+  importaWeb: () => { if (confirm('Substituir o progresso daqui pelos dados do Estude Certo de 10/12/2026? Uma cópia do estado atual fica guardada neste navegador.')) { S = importarWeb(S); T = { run: false, start: 0, acc: 0, metaId: null }; salvaT(); salvar(); render(); aviso('Dados do Estude Certo importados'); } },
   reset: () => { if (confirm('Apagar ciclo, revisões e sessões feitas aqui e voltar aos dados do PDF?')) { S = seed(); T = { run: false, start: 0, acc: 0, metaId: null }; salvaT(); salvar(); render(); aviso('Dados restaurados'); } }
 };
 function dadosModal(min) {
