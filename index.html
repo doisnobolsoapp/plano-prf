@@ -185,8 +185,13 @@ const FATIAS = {
 "79"
 ],
 [
-"Cap. VII e Cap. VIII: Da sinalização de trânsito e Da engenharia de tráfego, da operação, da fiscalização e do policiamento (arts. 80–95)",
+"Cap. VII: Da sinalização de trânsito (arts. 80–90)",
 "80",
+"90"
+],
+[
+"Cap. VIII: Da engenharia de tráfego, da operação, da fiscalização e do policiamento ostensivo de trânsito (arts. 91–95)",
+"91",
 "95"
 ],
 [
@@ -613,7 +618,7 @@ function seed() {
       q: { total: t[3], ac: t[4], er: t[5] }, revs: [] })) })),
     ciclo: null, ciclosFeitos: 0, sessoes: []
   };
-  aplicarFatias(S);
+  aplicarFatias(S); ajusteCTB90(S);
   return S;
 }
 
@@ -632,7 +637,7 @@ function aplicarFatias(S) {
       n++;
       const partes = F.partes.map((p, k) => ({
         id: `${t.id}p${k + 1}`, n: t.n + (k + 1) / 100, nTxt: `${t.n}.${k + 1}`, titulo: `${F.sigla} – ${p[0]}`, sub: '',
-        grupo: t.id, grupoTitulo: t.titulo, sigla: F.sigla, teoria: !!t.teoria, teoriaEm: t.teoria ? (t.teoriaEm || null) : null,
+        grupo: t.id, grupoTitulo: t.titulo, sigla: F.sigla, ini: p[1], fim: p[2], teoria: !!t.teoria, teoriaEm: t.teoria ? (t.teoriaEm || null) : null,
         q: { total: 0, ac: 0, er: 0 }, revs: []
       }));
       novos.push(...partes);
@@ -651,6 +656,45 @@ function aplicarFatias(S) {
     d.topicos = novos;
   }
   return n;
+}
+
+// Re-divide leis cujo fatiamento mudou, mantendo o que já foi feito (casa as partes pelo primeiro artigo).
+const numArt = (s) => parseInt(String(s), 10);
+function faixaDe_(t) { const m = /\(arts?\. ([^–)]+)(?:–([^)]+))?\)/.exec(t.titulo || ''); return t.ini ? [t.ini, t.fim] : m ? [m[1], m[2] || m[1]] : [null, null]; }
+function refatiar(S) {
+  let n = 0;
+  for (const d of S.disciplinas) {
+    for (const id of Object.keys(FATIAS)) {
+      const F = FATIAS[id], atuais = d.topicos.filter((t) => t.grupo === id && !t.agregado);
+      if (!atuais.length || atuais.length === F.partes.length) continue;
+      n++;
+      const pos = d.topicos.indexOf(atuais[0]), ag = d.topicos.find((t) => t.grupo === id && t.agregado);
+      const modelo = atuais[0], base = Math.floor(modelo.n);
+      const novas = F.partes.map((p, k) => {
+        const [i0, f0] = [p[1], p[2]];
+        const igual = atuais.find((o) => faixaDe_(o)[0] === i0);
+        const dentro = atuais.find((o) => { const [a, b] = faixaDe_(o); return a && numArt(a) <= numArt(i0) && numArt(b) >= numArt(f0); });
+        const o = igual || dentro;
+        return { id: `${id}p${k + 1}`, n: base + (k + 1) / 100, nTxt: `${base}.${k + 1}`, titulo: `${F.sigla} – ${p[0]}`, sub: '', grupo: id, grupoTitulo: modelo.grupoTitulo, sigla: F.sigla, ini: i0, fim: f0,
+          teoria: o ? o.teoria : false, teoriaEm: o ? o.teoriaEm : null, q: igual ? { ...igual.q } : { total: 0, ac: 0, er: 0 }, revs: igual ? igual.revs : [] };
+      });
+      d.topicos.splice(pos, atuais.length, ...novas);
+      for (const m of S.ciclo?.metas || []) if (m.status !== 'concluida') { const o = atuais.find((x) => x.id === m.topId); if (o) { const nv = novas.find((x) => faixaDe_(o)[0] === x.ini) || novas[0]; m.topId = nv.id; m.titulo = m.titulo.replace(/—.*$/, '— ' + nv.titulo); } }
+    }
+  }
+  return n;
+}
+// Ajuste único: teoria do CTB estudada até o art. 90. Marca as partes inteiras até aí e agenda a 1ª revisão (3 dias, até 3 por dia).
+function ajusteCTB90(S) {
+  S.ajustes = S.ajustes || {};
+  if (S.ajustes.ctb90) return 0;
+  const d = S.disciplinas.find((x) => x.id === 'transito'); if (!d) return 0;
+  let k = 0;
+  for (const t of d.topicos.filter((x) => x.grupo === 'transito-1' && !x.agregado)) {
+    const [, f] = faixaDe_(t);
+    if (f && numArt(f) <= 90 && !t.teoria) { t.teoria = true; t.teoriaEm = hoje(); if (!pendente(t)) agendar(t, 3 + Math.floor(k / 3), 'espacada'); k++; }
+  }
+  S.ajustes.ctb90 = true; return k;
 }
 
 // Régua única: <10 questões = amostra insuficiente; <60 insuficiente; 60–69 reforço; 70–89 domínio; ≥90 alto.
@@ -805,7 +849,7 @@ function agendarIniciais(S) {
 }
 // ===== Estado, timer e interface =====
 let fatiadas = 0; let S = carregar(); let aba = 'ciclo'; let storageOk = true;
-function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); return o; } } } catch (e) {} return seed(); }
+function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); ajusteCTB90(o); return o; } } } catch (e) {} return seed(); }
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; aviso('Não foi possível salvar neste navegador. Exporte um backup em "Dados".'); } }
 let T = (() => { try { return JSON.parse(localStorage.getItem(KEY + '-timer')) || { run: false, start: 0, acc: 0, metaId: null }; } catch (e) { return { run: false, start: 0, acc: 0, metaId: null }; } })();
 const salvaT = () => { try { localStorage.setItem(KEY + '-timer', JSON.stringify(T)); } catch (e) {} };
@@ -1010,7 +1054,7 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-ac
     const er = revisaoManual(S, b.dataset.t, b.dataset.r, { min, ac: num('f-ac'), er: num('f-er'), sentimento: +val('sentv') || 0 }); if (er) return void ($('erro').textContent = er); salvar(); fechar(); render(); return void aviso('✓ Revisão concluída'); }
   ACTS[b.dataset.act]?.(b.dataset, e); });
 document.addEventListener('change', (e) => { const t = e.target; if (t.dataset?.act === 'teoria') ACTS.teoria(t.dataset, e); if (t.dataset?.chg === 'livreDisc') trocaDisc();
-  if (t.id === 'arq' && t.files[0]) { const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o.disciplinas || !Array.isArray(o.disciplinas)) throw 0; if (confirm('Substituir os dados atuais pelo backup?')) { S = o; aplicarFatias(S); salvar(); render(); aviso('✓ Backup importado'); } } catch (x) { aviso('Arquivo de backup inválido.'); } }; r.readAsText(t.files[0]); t.value = ''; } });
+  if (t.id === 'arq' && t.files[0]) { const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o.disciplinas || !Array.isArray(o.disciplinas)) throw 0; if (confirm('Substituir os dados atuais pelo backup?')) { S = o; aplicarFatias(S); refatiar(S); salvar(); render(); aviso('✓ Backup importado'); } } catch (x) { aviso('Arquivo de backup inválido.'); } }; r.readAsText(t.files[0]); t.value = ''; } });
 document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => { aba = b.dataset.tab; render(); scrollTo(0, 0); }));
 $('modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') fechar(); });
 render(); salvar();
