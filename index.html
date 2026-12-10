@@ -44,6 +44,8 @@ input[type=number],input[type=text],input[type=date],select,textarea{width:100%;
 .cols{display:flex;align-items:flex-end;gap:6px;height:90px}.cols div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.cols i{display:block;background:var(--navy2);border-radius:5px 5px 0 0;min-height:2px}
 table.t{width:100%;border-collapse:collapse;font-size:13px}table.t td,table.t th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
 .rv{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+
+.grp{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#eef3fb;border-left:4px solid #003785;border-radius:6px;padding:8px 10px;margin:10px 0 2px;font-size:13px}.grp span{color:#5a6678;font-size:12px;white-space:nowrap}.top.par{margin-left:8px}
 </style></head><body>
 <header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
 <main id="app"></main><div id="toast" role="status"></div><div id="modal"></div>
@@ -132,6 +134,464 @@ const SEED = [
   ['Lei nº 13.869/2019', '', 0, 0, 0, 0]
  ]}
 ];
+// Gerado por gen_fatias.py — leis divididas em metas (capítulo/seção, artigos inteiros, ~16 artigos por meta)
+const FATIAS = {
+"transito-1": {
+"sigla": "CTB",
+"partes": [
+[
+"Cap. I: Disposições Preliminares (arts. 1–4)",
+"1",
+"4"
+],
+[
+"Cap. II, Seção I: Disposições Gerais (arts. 5–6)",
+"5",
+"6"
+],
+[
+"Cap. II, Seção II: Composição e da Competência do Sistema Nacional de Trânsito – Parte 1 de 3 (arts. 7–18)",
+"7",
+"18"
+],
+[
+"Cap. II, Seção II: Composição e da Competência do Sistema Nacional de Trânsito – Parte 2 de 3 (arts. 19–21)",
+"19",
+"21"
+],
+[
+"Cap. II, Seção II: Composição e da Competência do Sistema Nacional de Trânsito – Parte 3 de 3 (arts. 22–25-A)",
+"22",
+"25-A"
+],
+[
+"Cap. III: Normas Gerais de Circulação e Conduta – Parte 1 de 2 (arts. 26–40)",
+"26",
+"40"
+],
+[
+"Cap. III: Normas Gerais de Circulação e Conduta – Parte 2 de 2 (arts. 41–67)",
+"41",
+"67"
+],
+[
+"Cap. III-A e Cap. IV: Da condução de veículos por motoristas profissionais e Dos pedestres e condutores de veículos não motorizados (arts. 67-A–71)",
+"67-A",
+"71"
+],
+[
+"Cap. V e Cap. VI: Do cidadão e Da educação para o trânsito (arts. 72–79)",
+"72",
+"79"
+],
+[
+"Cap. VII e Cap. VIII: Da sinalização de trânsito e Da engenharia de tráfego, da operação, da fiscalização e do policiamento (arts. 80–95)",
+"80",
+"95"
+],
+[
+"Cap. IX, Seção I: Disposições Gerais (arts. 96–102)",
+"96",
+"102"
+],
+[
+"Cap. IX, Seções II e III: Segurança dos Veículos e Identificação do Veículo (arts. 103–117)",
+"103",
+"117"
+],
+[
+"Cap. X e Cap. XI: Dos veículos em circulação internacional e Do registro de veículos (arts. 118–129-B)",
+"118",
+"129-B"
+],
+[
+"Cap. XII a Cap. XIII-A: Do licenciamento; Da condução de escolares; Da condução de moto-frete (arts. 130–139-A)",
+"130",
+"139-A"
+],
+[
+"Cap. XIV: Habilitação – Parte 1 de 2 (arts. 140–148)",
+"140",
+"148"
+],
+[
+"Cap. XIV: Habilitação – Parte 2 de 2 (arts. 148-A–160)",
+"148-A",
+"160"
+],
+[
+"Cap. XV: Infrações – Parte 1 de 6 (arts. 161–176)",
+"161",
+"176"
+],
+[
+"Cap. XV: Infrações – Parte 2 de 6 (arts. 177–194)",
+"177",
+"194"
+],
+[
+"Cap. XV: Infrações – Parte 3 de 6 (arts. 195–209-A)",
+"195",
+"209-A"
+],
+[
+"Cap. XV: Infrações – Parte 4 de 6 (arts. 210–225)",
+"210",
+"225"
+],
+[
+"Cap. XV: Infrações – Parte 5 de 6 (arts. 226–241)",
+"226",
+"241"
+],
+[
+"Cap. XV: Infrações – Parte 6 de 6 (arts. 242–255)",
+"242",
+"255"
+],
+[
+"Cap. XVI: Penalidades – Parte 1 de 2 (arts. 256–260)",
+"256",
+"260"
+],
+[
+"Cap. XVI: Penalidades – Parte 2 de 2 (arts. 261–268-A)",
+"261",
+"268-A"
+],
+[
+"Cap. XVII: Medidas Administrativas (arts. 269–279-A)",
+"269",
+"279-A"
+],
+[
+"Cap. XVIII: Processo Administrativo (arts. 280–290-A)",
+"280",
+"290-A"
+],
+[
+"Cap. XIX: Crimes de Trânsito (arts. 291–312-B)",
+"291",
+"312-B"
+],
+[
+"Cap. XX: Disposições Finais e Transitórias – Parte 1 de 2 (arts. 313–327)",
+"313",
+"327"
+],
+[
+"Cap. XX: Disposições Finais e Transitórias – Parte 2 de 2 (arts. 328–341)",
+"328",
+"341"
+]
+]
+},
+"legesp-2": {
+"sigla": "ECA",
+"partes": [
+[
+"Tít. I: Das Disposições Preliminares (arts. 1–6)",
+"1",
+"6"
+],
+[
+"Tít. II, Cap. I e Cap. II: Do Direito à Vida e à Saúde e Do Direito à Liberdade, ao Respeito e à Dignidade (arts. 7–18-B)",
+"7",
+"18-B"
+],
+[
+"Tít. II, Cap. III, Seç. I e Seç. II: Disposições Gerais e Da Família Natural (arts. 19–27)",
+"19",
+"27"
+],
+[
+"Tít. II, Cap. III, Seç. III, Subs. I a III: Disposições Gerais, Guarda e Tutela (arts. 28–38)",
+"28",
+"38"
+],
+[
+"Tít. II, Cap. III, Seç. III, Subs. IV: Da Adoção (arts. 39–52-D)",
+"39",
+"52-D"
+],
+[
+"Tít. II, Cap. IV: Do Direito à Educação, à Cultura, ao Esporte e ao Lazer (arts. 53–59-A)",
+"53",
+"59-A"
+],
+[
+"Tít. II, Cap. V: Do Direito à Profissionalização e à Proteção no Trabalho (arts. 60–69)",
+"60",
+"69"
+],
+[
+"Tít. III, Cap. I a Cap. II, Seç. III: Disposições Gerais (Prevenção) … Da Autorização para Viajar (arts. 70–85)",
+"70",
+"85"
+],
+[
+"Parte Especial, Tít. I, Cap. I e Cap. II: Disposições Gerais (Política de Atendimento) e Das Entidades de Atendimento (arts. 86–97)",
+"86",
+"97"
+],
+[
+"Parte Especial, Tít. II: Das Medidas de Proteção (arts. 98–102)",
+"98",
+"102"
+],
+[
+"Parte Especial, Tít. III, Cap. I a III: Disposições Gerais, Direitos Individuais e Garantias Processuais (arts. 103–111)",
+"103",
+"111"
+],
+[
+"Parte Especial, Tít. III, Cap. IV, Seç. I a VI: Medidas Socioeducativas (advertência a semiliberdade) (arts. 112–120)",
+"112",
+"120"
+],
+[
+"Parte Especial, Tít. III, Cap. IV, Seç. VII e Cap. V: Da Internação e da Remissão (arts. 121–128)",
+"121",
+"128"
+],
+[
+"Parte Especial, Tít. IV e V: Medidas Pertinentes aos Pais; Conselho Tutelar (arts. 129–140)",
+"129",
+"140"
+],
+[
+"Parte Especial, Tít. VI, Cap. I e II: Disposições Gerais e Justiça da Infância e da Juventude (arts. 141–151)",
+"141",
+"151"
+],
+[
+"Parte Especial, Tít. VI, Cap. III, Seç. I a IV: Procedimentos: poder familiar, tutela e família substituta (arts. 152–170)",
+"152",
+"170"
+],
+[
+"Parte Especial, Tít. VI, Cap. III, Seç. V e V-A: Apuração de Ato Infracional e Infiltração de Agentes (arts. 171–190-F)",
+"171",
+"190-F"
+],
+[
+"Parte Especial, Tít. VI, Cap. III, Seç. VI a VIII: Entidades, Infração Administrativa e Habilitação à Adoção (arts. 191–197-F)",
+"191",
+"197-F"
+],
+[
+"Parte Especial, Tít. VI, Cap. IV a VI: Recursos, Ministério Público e Advogado (arts. 198–207)",
+"198",
+"207"
+],
+[
+"Parte Especial, Tít. VI, Cap. VII: Proteção Judicial dos Interesses Individuais, Difusos e Coletivos (arts. 208–224)",
+"208",
+"224"
+],
+[
+"Parte Especial, Tít. VII, Cap. I, Seç. I: Dos Crimes — Disposições Gerais (arts. 225–227-C)",
+"225",
+"227-C"
+],
+[
+"Parte Especial, Tít. VII, Cap. I, Seç. II: Dos Crimes em Espécie (arts. 228–244-C)",
+"228",
+"244-C"
+],
+[
+"Parte Especial, Tít. VII, Cap. II: Das Infrações Administrativas (arts. 245–258-C)",
+"245",
+"258-C"
+],
+[
+"Parte Especial: Disposições Finais e Transitórias (arts. 259–267)",
+"259",
+"267"
+]
+]
+},
+"legesp-5": {
+"sigla": "Lei 9.099/95",
+"partes": [
+[
+"Cap. I: Disposições Gerais (arts. 1–2)",
+"1",
+"2"
+],
+[
+"Cap. II, Seç. I a Seç. V: Da Competência … Do Pedido (arts. 3–17)",
+"3",
+"17"
+],
+[
+"Cap. II, Seç. VI a Seç. X: Das Citações e Intimações … Da Resposta do Réu (arts. 18–31)",
+"18",
+"31"
+],
+[
+"Cap. II, Seç. XI e Seç. XII: Das Provas e Da Sentença (arts. 32–47)",
+"32",
+"47"
+],
+[
+"Cap. II, Seç. XIII a Seç. XVII: Dos Embargos de Declaração … Disposições Finais (arts. 48–59)",
+"48",
+"59"
+],
+[
+"Cap. III e Cap. III, Seç. I: Disposições Gerais (Criminais) e Da Competência e dos Atos Processuais (arts. 60–68)",
+"60",
+"68"
+],
+[
+"Cap. III, Seç. II e Seç. III: Da Fase Preliminar e Do Procedimento Sumariíssimo (arts. 69–83)",
+"69",
+"83"
+],
+[
+"Cap. III, Seç. IV a Cap. IV: Da Execução … Disposições Finais Comuns (arts. 84–97)",
+"84",
+"97"
+]
+]
+},
+"legesp-7": {
+"sigla": "Lei 9.605/98",
+"partes": [
+[
+"Cap. III e Cap. V, Seç. I: Da Apreensão do Produto e do Instrumento de Infração e Dos Crimes contra a Fauna (arts. 25–37)",
+"25",
+"37"
+],
+[
+"Cap. V, Seç. II: Dos Crimes contra a Flora (arts. 38–53)",
+"38",
+"53"
+],
+[
+"Cap. V, Seç. III e Seç. IV: Da Poluição e outros Crimes Ambientais e Dos Crimes contra o Ordenamento Urbano e o Patrimônio Cultural (arts. 54–65)",
+"54",
+"65"
+],
+[
+"Cap. V, Seç. V: Dos Crimes contra a Administração Ambiental (arts. 66–69-A)",
+"66",
+"69-A"
+]
+]
+},
+"legesp-9": {
+"sigla": "Lei 11.343/06",
+"partes": [
+[
+"Tít. I a Tít. II, Cap. II-A: Disposições Preliminares … Da Formulação das Políticas sobre Drogas (arts. 1–8-F)",
+"1",
+"8-F"
+],
+[
+"Tít. II, Cap. IV: Do Acompanhamento e da Avaliação das Políticas (arts. 15–17)",
+"15",
+"17"
+],
+[
+"Tít. III, Cap. I e Cap. II: Da Prevenção e Prevenção, Tratamento, Acolhimento e Reinserção Social (arts. 18–26-A)",
+"18",
+"26-A"
+],
+[
+"Tít. III, Cap. III: Dos Crimes e das Penas (uso de drogas) (arts. 27–30)",
+"27",
+"30"
+],
+[
+"Tít. IV, Cap. I: Disposições Gerais (Repressão) (arts. 31–32)",
+"31",
+"32"
+],
+[
+"Tít. IV, Cap. II: Dos Crimes (tráfico e correlatos) (arts. 33–47)",
+"33",
+"47"
+],
+[
+"Tít. IV, Cap. III: Do Procedimento Penal (arts. 48–59)",
+"48",
+"59"
+],
+[
+"Tít. IV, Cap. IV e Tít. V a VI: Da Apreensão, Arrecadação e Destinação de Bens e Cooperação Internacional, Financiamento e Disposições Finais (arts. 60–75)",
+"60",
+"75"
+]
+]
+},
+"legesp-10": {
+"sigla": "Lei 12.850/13",
+"partes": [
+[
+"Cap. I a Cap. II, Seç. III: Da Organização Criminosa … Da Infiltração de Agentes (arts. 1–14)",
+"1",
+"14"
+],
+[
+"Cap. II, Seç. IV a Cap. III: Do Acesso a Registros, Dados Cadastrais, Documentos e Informações … Disposições Finais (arts. 15–27)",
+"15",
+"27"
+]
+]
+},
+"legesp-11": {
+"sigla": "Lei 13.675/18",
+"partes": [
+[
+"Cap. I e Cap. II: Disposições Preliminares e Da PNSPDS (competência, princípios, diretrizes, objetivos, estratégias, meios) (arts. 1–8)",
+"1",
+"8"
+],
+[
+"Cap. III e Cap. IV: Do Sistema Único de Segurança Pública (Susp) e Dos Conselhos de Segurança Pública e Defesa Social (arts. 9–21)",
+"9",
+"21"
+],
+[
+"Cap. V e Cap. VI: Da Elaboração dos Planos e Do Controle e da Transparência (arts. 22–37)",
+"22",
+"37"
+],
+[
+"Cap. VII e Cap. VIII: Da Capacitação e da Valorização Profissional e Disposições Finais (arts. 38–50)",
+"38",
+"50"
+]
+]
+},
+"legesp-12": {
+"sigla": "Lei 13.869/19",
+"partes": [
+[
+"Cap. I a V: Disposições Gerais, Sujeitos, Ação Penal, Efeitos e Sanções (arts. 1–8)",
+"1",
+"8"
+],
+[
+"Cap. VI: Dos Crimes e das Penas – Parte 1 de 2 (arts. 9–23)",
+"9",
+"23"
+],
+[
+"Cap. VI: Dos Crimes e das Penas – Parte 2 de 2 (arts. 24–38)",
+"24",
+"38"
+],
+[
+"Cap. VII e VIII: Do Procedimento e Disposições Finais (arts. 39–45)",
+"39",
+"45"
+]
+]
+}
+};
 // ===== Regras (mesma lógica do Estude Certo, versão enxuta) =====
 const KEY = 'ec-mini-prf-v1';
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -145,7 +605,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const dur = (m) => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ''}` : `${m} min`;
 
 function seed() {
-  return {
+  const S = {
     v: 1, criado: hoje(), ultimoBackup: null,
     cfg: { tamanho: 10, metaMin: 40 },
     disciplinas: SEED.map((d) => ({ id: d.id, nome: d.nome, peso: 1, topicos: d.topicos.map((t, i) => ({
@@ -153,6 +613,44 @@ function seed() {
       q: { total: t[3], ac: t[4], er: t[5] }, revs: [] })) })),
     ciclo: null, ciclosFeitos: 0, sessoes: []
   };
+  aplicarFatias(S);
+  return S;
+}
+
+
+// ===== Leis fatiadas (capítulo/seção, artigos inteiros) =====
+// Cada lei grande vira várias partes, e cada parte é um assunto próprio (teoria, questões e revisões por parte).
+// Questões já feitas antes da divisão ficam num item "agregado" (contam nas estatísticas, não geram metas).
+const reais = (d) => d.topicos.filter((t) => !t.agregado);
+function aplicarFatias(S) {
+  let n = 0;
+  for (const d of S.disciplinas) {
+    const novos = [];
+    for (const t of d.topicos) {
+      const F = typeof FATIAS !== 'undefined' && FATIAS[t.id];
+      if (!F) { novos.push(t); continue; }
+      n++;
+      const partes = F.partes.map((p, k) => ({
+        id: `${t.id}p${k + 1}`, n: t.n + (k + 1) / 100, nTxt: `${t.n}.${k + 1}`, titulo: `${F.sigla} – ${p[0]}`, sub: '',
+        grupo: t.id, grupoTitulo: t.titulo, sigla: F.sigla, teoria: !!t.teoria, teoriaEm: t.teoria ? (t.teoriaEm || null) : null,
+        q: { total: 0, ac: 0, er: 0 }, revs: []
+      }));
+      novos.push(...partes);
+      if (t.q.total > 0 || t.revs.length) novos.push({
+        id: `${t.id}ag`, n: t.n + 0.5, nTxt: `${t.n}`, titulo: `${F.sigla} – questões feitas antes da divisão em partes`, sub: 'Contam nas estatísticas; não geram metas.',
+        grupo: t.id, grupoTitulo: t.titulo, sigla: F.sigla, agregado: true, teoria: false, teoriaEm: null, q: { ...t.q }, revs: t.revs
+      });
+      // metas pendentes do ciclo que apontavam para o assunto inteiro passam para a primeira parte
+      for (const m of S.ciclo?.metas || []) if (m.topId === t.id && m.status !== 'concluida') {
+        const ag = novos.find((x) => x.id === `${t.id}ag`), viaRev = m.revId && ag?.revs.some((r) => r.id === m.revId);
+        const alvo = viaRev ? ag : partes[0];
+        m.topId = alvo.id;
+        if (!viaRev) { m.titulo = `${m.tipo === 'teoria' ? 'Teoria' : m.tipo === 'questoes' ? 'Questões' : 'Revisão'} — ${alvo.titulo}`; }
+      }
+    }
+    d.topicos = novos;
+  }
+  return n;
 }
 
 // Régua única: <10 questões = amostra insuficiente; <60 insuficiente; 60–69 reforço; 70–89 domínio; ≥90 alto.
@@ -207,7 +705,7 @@ function gerarMetas(S) {
   // candidatos por disciplina
   const porDisc = S.disciplinas.map((d) => {
     const c = [];
-    for (const t of d.topicos) {
+    for (const t of reais(d)) {
       const f = faixaTopico(t), p = pctDe(t.q), tot = t.q.total;
       if (t.teoria && !metas.some((x) => x.topId === t.id)) {
         let sc = 0, mot = '';
@@ -221,8 +719,8 @@ function gerarMetas(S) {
       } else if (!t.teoria) c.push({ tipo: 'teoria', t, sc: 55 - t.n * 0.01, mot: tot ? 'Já fez questões, mas falta fechar a teoria' : 'Teoria ainda não estudada' });
     }
     c.sort((a, b) => b.sc - a.sc);
-    const feitos = d.topicos.filter((t) => t.teoria).length;
-    const need = (ultima[d.id] ? dif(hj, ultima[d.id]) : 30) + (1 - feitos / d.topicos.length) * 10;
+    const feitos = reais(d).filter((t) => t.teoria).length;
+    const need = (ultima[d.id] ? dif(hj, ultima[d.id]) : 30) + (1 - feitos / reais(d).length) * 10;
     return { d, c, need };
   }).filter((x) => x.c.length).sort((a, b) => b.need - a.need);
   // rodadas: cada disciplina contribui com o melhor candidato; máx. 2 por disciplina
@@ -306,8 +804,8 @@ function agendarIniciais(S) {
   return n;
 }
 // ===== Estado, timer e interface =====
-let S = carregar(); let aba = 'ciclo'; let storageOk = true;
-function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) return o; } } catch (e) {} return seed(); }
+let fatiadas = 0; let S = carregar(); let aba = 'ciclo'; let storageOk = true;
+function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); return o; } } } catch (e) {} return seed(); }
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; aviso('Não foi possível salvar neste navegador. Exporte um backup em "Dados".'); } }
 let T = (() => { try { return JSON.parse(localStorage.getItem(KEY + '-timer')) || { run: false, start: 0, acc: 0, metaId: null }; } catch (e) { return { run: false, start: 0, acc: 0, metaId: null }; } })();
 const salvaT = () => { try { localStorage.setItem(KEY + '-timer', JSON.stringify(T)); } catch (e) {} };
@@ -373,11 +871,14 @@ function vRev() {
 function vEdital() {
   let h = `<div class="card"><h2>Edital verticalizado · PRF Agente</h2><div class="mut sm">Marque a teoria ao concluir. Toque em “Editar” para ajustar questões e datas de revisão.</div></div>`;
   S.disciplinas.forEach((d) => {
-    const f = d.topicos.filter((t) => t.teoria).length, q = d.topicos.reduce((a, t) => a + t.q.total, 0), ac = d.topicos.reduce((a, t) => a + t.q.ac, 0);
-    h += `<details class="disc"><summary><span class="n">${esc(d.nome)}</span><span class="p">${f}/${d.topicos.length} · ${q ? Math.round(ac / q * 100) + '%' : '—'}</span></summary>`;
+    const R = reais(d), f = R.filter((t) => t.teoria).length, q = d.topicos.reduce((a, t) => a + t.q.total, 0), ac = d.topicos.reduce((a, t) => a + t.q.ac, 0);
+    h += `<details class="disc"><summary><span class="n">${esc(d.nome)}</span><span class="p">${f}/${R.length} · ${q ? Math.round(ac / q * 100) + '%' : '—'}</span></summary>`;
+    let g = null;
     d.topicos.forEach((t) => {
+      if (t.grupo && t.grupo !== g) { g = t.grupo; const P = R.filter((x) => x.grupo === g); h += `<div class="grp"><b>${esc(t.grupoTitulo)}</b><span>${P.filter((x) => x.teoria).length}/${P.length} partes com teoria</span></div>`; }
+      if (!t.grupo) g = null;
       const rs = t.revs.filter((r) => r.tipo === 'espacada').slice(0, 3);
-      h += `<div class="top"><input type="checkbox" ${t.teoria ? 'checked' : ''} data-act="teoria" data-id="${t.id}" aria-label="Teoria concluída"><div style="flex:1;min-width:0"><div class="tt"><span class="mut">${t.n}</span> ${esc(t.titulo)}</div>${t.sub ? `<div class="sub">${esc(t.sub)}</div>` : ''}
+      h += `<div class="top ${t.grupo ? 'par' : ''}">${t.agregado ? '<span style="width:20px"></span>' : `<input type="checkbox" ${t.teoria ? 'checked' : ''} data-act="teoria" data-id="${t.id}" aria-label="Teoria concluída">`}<div style="flex:1;min-width:0"><div class="tt"><span class="mut">${t.nTxt || t.n}</span> ${esc(t.titulo)}</div>${t.sub ? `<div class="sub">${esc(t.sub)}</div>` : ''}
         <div style="margin-top:5px">${t.q.total ? `<span class="chip">${t.q.total} q · ✓${t.q.ac} ✗${t.q.er}</span>` : ''}${t.q.total ? fx(t) : ''}${rs.map((r, i) => `<span class="chip ${r.feita ? 'c-ok' : ''}">${i + 1}ª ${fmt(r.data)}${r.feita ? ' ✓' : ''}</span>`).join('')}
         <button class="btn o s" data-act="editar" data-id="${t.id}">Editar</button></div></div></div>`;
     });
@@ -389,15 +890,15 @@ function vEdital() {
 // ----- Estatísticas -----
 function vStats() {
   const tq = S.disciplinas.reduce((a, d) => a + d.topicos.reduce((b, t) => b + t.q.total, 0), 0), ta = S.disciplinas.reduce((a, d) => a + d.topicos.reduce((b, t) => b + t.q.ac, 0), 0);
-  const tt = S.disciplinas.reduce((a, d) => a + d.topicos.length, 0), tf = S.disciplinas.reduce((a, d) => a + d.topicos.filter((t) => t.teoria).length, 0);
+  const tt = S.disciplinas.reduce((a, d) => a + reais(d).length, 0), tf = S.disciplinas.reduce((a, d) => a + reais(d).filter((t) => t.teoria).length, 0);
   const dias = Array.from({ length: 7 }, (_, i) => addDias(hoje(), i - 6)), mins = dias.map((dd) => S.sessoes.filter((s) => s.data === dd).reduce((a, s) => a + s.min, 0)), mx = Math.max(60, ...mins);
   const sem = mins.reduce((a, b) => a + b, 0), DS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
   let h = `<div class="card"><h2>Resumo</h2><div class="grid2"><div class="kpi"><b>${tf}/${tt}</b><span>assuntos com teoria (${Math.round(tf / tt * 100)}%)</span></div><div class="kpi"><b>${tq}</b><span>questões feitas</span></div><div class="kpi"><b>${tq ? Math.round(ta / tq * 100) : 0}%</b><span>de acertos</span></div><div class="kpi"><b>${dur(sem)}</b><span>nos últimos 7 dias</span></div></div></div>`;
   h += `<div class="card"><h3>Minutos por dia</h3><div class="cols">${mins.map((m, i) => `<div><i style="height:${Math.round(m / mx * 70)}px"></i>${DS[new Date(dias[i] + 'T12:00').getDay()]}</div>`).join('')}</div></div>`;
   h += `<div class="card"><h3>Por disciplina</h3>`;
   S.disciplinas.forEach((d) => {
-    const q = d.topicos.reduce((a, t) => a + t.q.total, 0), ac = d.topicos.reduce((a, t) => a + t.q.ac, 0), f = d.topicos.filter((t) => t.teoria).length, p = q ? Math.round(ac / q * 100) : 0, fa = faixaDe(p, q);
-    h += `<div style="margin:10px 0"><div class="row"><b class="sp">${esc(d.nome)}</b><span class="chip ${COR[fa]}">${q ? p + '%' : '—'} · ${ROT[fa]}</span></div><div class="bar" style="margin:4px 0"><i style="width:${f / d.topicos.length * 100}%"></i></div><div class="sm mut">Teoria ${f}/${d.topicos.length} · ${q} questões</div></div>`;
+    const q = d.topicos.reduce((a, t) => a + t.q.total, 0), ac = d.topicos.reduce((a, t) => a + t.q.ac, 0), f = reais(d).filter((t) => t.teoria).length, p = q ? Math.round(ac / q * 100) : 0, fa = faixaDe(p, q);
+    h += `<div style="margin:10px 0"><div class="row"><b class="sp">${esc(d.nome)}</b><span class="chip ${COR[fa]}">${q ? p + '%' : '—'} · ${ROT[fa]}</span></div><div class="bar" style="margin:4px 0"><i style="width:${f / reais(d).length * 100}%"></i></div><div class="sm mut">Teoria ${f}/${reais(d).length} · ${q} questões</div></div>`;
   });
   return h + `</div>`;
 }
@@ -443,7 +944,7 @@ function modalLivre(min, extra) {
    <div class="err" id="erro"></div><div class="row" style="margin-top:14px"><button class="btn o sp" data-act="fecha">Cancelar</button><button class="btn g sp" data-act="salvaLivre">Salvar</button></div>`);
   trocaDisc();
 }
-function trocaDisc() { const d = S.disciplinas.find((x) => x.id === val('l-d')); $('l-t').innerHTML = `<option value="">—</option>` + (d ? d.topicos.map((t) => `<option value="${t.id}">${t.n}. ${esc(t.titulo.slice(0, 70))}</option>`).join('') : ''); }
+function trocaDisc() { const d = S.disciplinas.find((x) => x.id === val('l-d')); $('l-t').innerHTML = `<option value="">—</option>` + (d ? reais(d).map((t) => `<option value="${t.id}">${t.nTxt || t.n}. ${esc(t.titulo.slice(0, 70))}</option>`).join('') : ''); }
 function modalEditar(id) {
   const { d, t } = achar(S, id);
   modal(`<h2>${esc(t.titulo)}</h2><div class="mut sm">${esc(d.nome)}</div>
@@ -509,9 +1010,10 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-ac
     const er = revisaoManual(S, b.dataset.t, b.dataset.r, { min, ac: num('f-ac'), er: num('f-er'), sentimento: +val('sentv') || 0 }); if (er) return void ($('erro').textContent = er); salvar(); fechar(); render(); return void aviso('✓ Revisão concluída'); }
   ACTS[b.dataset.act]?.(b.dataset, e); });
 document.addEventListener('change', (e) => { const t = e.target; if (t.dataset?.act === 'teoria') ACTS.teoria(t.dataset, e); if (t.dataset?.chg === 'livreDisc') trocaDisc();
-  if (t.id === 'arq' && t.files[0]) { const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o.disciplinas || !Array.isArray(o.disciplinas)) throw 0; if (confirm('Substituir os dados atuais pelo backup?')) { S = o; salvar(); render(); aviso('✓ Backup importado'); } } catch (x) { aviso('Arquivo de backup inválido.'); } }; r.readAsText(t.files[0]); t.value = ''; } });
+  if (t.id === 'arq' && t.files[0]) { const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o.disciplinas || !Array.isArray(o.disciplinas)) throw 0; if (confirm('Substituir os dados atuais pelo backup?')) { S = o; aplicarFatias(S); salvar(); render(); aviso('✓ Backup importado'); } } catch (x) { aviso('Arquivo de backup inválido.'); } }; r.readAsText(t.files[0]); t.value = ''; } });
 document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => { aba = b.dataset.tab; render(); scrollTo(0, 0); }));
 $('modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') fechar(); });
 render(); salvar();
+if (fatiadas) setTimeout(() => aviso(`Leis divididas em partes (${fatiadas} leis). Seu progresso foi mantido.`), 500);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
