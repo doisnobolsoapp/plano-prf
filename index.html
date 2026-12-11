@@ -47,7 +47,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t td,table.t th
 
 .grp{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#eef3fb;border-left:4px solid #003785;border-radius:6px;padding:8px 10px;margin:10px 0 2px;font-size:13px}.grp span{color:#5a6678;font-size:12px;white-space:nowrap}.top.par{margin-left:8px}
 </style></head><body>
-<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet · v13 (10/12)</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
+<header><div class="t">Estude Certo · Mini ciclo</div><div class="s">PRF Agente · Cebraspe · funciona sem internet · v14 (10/12 noite)</div><div id="tbar"><span>⏱ Cronômetro</span><b>00:00:00</b><span class="sm">aba Ciclo</span></div></header>
 <main id="app"></main><div id="toast" role="status"></div><div id="modal"></div>
 <nav><button data-tab="ciclo"><i>🎯</i>Ciclo</button><button data-tab="rev"><i>🔁</i>Revisões</button><button data-tab="erros"><i>📓</i>Erros</button><button data-tab="edital"><i>📚</i>Edital</button><button data-tab="stats"><i>📊</i>Estatísticas</button><button data-tab="dados"><i>⚙️</i>Dados</button></nav>
 <script>
@@ -162,10 +162,10 @@ const WEB = [
 "Domínio da ortografia oficial",
 "",
 1,
-56,
-46,
-10,
-"2026-12-06"
+66,
+55,
+11,
+"2026-12-10"
 ],
 [
 "Domínio dos mecanismos de coesão textual",
@@ -249,7 +249,7 @@ const WEB = [
 0,
 0,
 0,
-""
+"2026-11-24"
 ],
 [
 "Taxas de variação de grandezas",
@@ -258,7 +258,7 @@ const WEB = [
 0,
 0,
 0,
-""
+"2026-12-06"
 ],
 [
 "Porcentagem",
@@ -276,7 +276,7 @@ const WEB = [
 0,
 0,
 0,
-""
+"2026-12-10"
 ],
 [
 "Noções básicas de contagem, probabilidade e estatística",
@@ -285,7 +285,7 @@ const WEB = [
 0,
 0,
 0,
-""
+"2026-12-10"
 ],
 [
 "Descrição e análise de dados",
@@ -747,10 +747,10 @@ const WEB = [
 "Ordem social",
 "5.1 Base e objetivos da ordem social · 5.2 Seguridade social · 5.3 Meio ambiente · 5.4 Família, criança, adolescente, idoso, índio",
 1,
-15,
-9,
-6,
-"2026-11-24"
+41,
+27,
+14,
+"2026-12-10"
 ]
 ]
 },
@@ -762,10 +762,10 @@ const WEB = [
 "Princípios básicos",
 "",
 1,
-106,
-84,
-22,
-"2026-11-17"
+117,
+94,
+23,
+"2026-12-10"
 ],
 [
 "Aplicação da lei penal",
@@ -807,10 +807,10 @@ const WEB = [
 "Crimes",
 "6.1 Crimes contra a pessoa · 6.2 Crimes contra o patrimônio · 6.3 Crimes contra a dignidade sexual · 6.4 Crimes contra a incolumidade pública · 6.5 Crimes contra a fé pública · 6.6 Crimes contra a Administração Pública",
 0,
-140,
-111,
-29,
-"2026-12-08"
+177,
+137,
+40,
+"2026-12-10"
 ]
 ]
 },
@@ -858,10 +858,10 @@ const WEB = [
 "Identificação Criminal (art. 5º, LVIII, da Constituição Federal e art. 3º da Lei nº 12.037/2009)",
 "",
 1,
-37,
-31,
+39,
+33,
 6,
-"2026-12-06"
+"2026-12-10"
 ],
 [
 "Diligências Investigatórias (art. 6º e 13 do CPP)",
@@ -900,10 +900,10 @@ const WEB = [
 "Lei nº 8.072/1990 e suas alterações",
 "",
 1,
-39,
-31,
-8,
-"2026-12-06"
+59,
+46,
+13,
+"2026-12-10"
 ],
 [
 "Decreto nº 1.655/1995 e art. 47 do Decreto nº 9.662/2019",
@@ -1855,37 +1855,38 @@ function recomendacaoSimulado(S, sim) {
   const f = sim.itens.map((i) => ({ i, p: Math.round(i.ac / (i.ac + i.er) * 100), d: S.disciplinas.find((x) => x.id === i.discId) })).sort((a, b) => a.p - b.p);
   return f.filter((x) => x.p < 70).slice(0, 3).map((x) => `${x.d?.nome} (${x.p}%)`);
 }
-// ===== Importação do snapshot do Estude Certo (app web, lido em 10/12/2026) =====
+// ===== Importação do snapshot do Estude Certo (app web, lido em 10/12/2026 (noite)) =====
 const WEB_DISC_EXTRA = { etica: [1, 4], geopol: [4, 0], ingles: [4, 2], dh: [4, 0] }; // questões do total da disciplina sem assunto na tela
 const WEB_REVS = [ // [discId, nº do assunto (1..), dias de atraso (>0) ou dias até a próxima (<0), nº da próxima revisão]
   ['dadm', 3, 16, 1], ['pt', 1, 11, 2], ['info', 1, 15, 1], ['transito', 1, 14, 1, 'p1'], ['legesp', 1, 14, 4], ['pt', 2, 11, 2], ['dadm', 1, 8, 2],
-  ['dpenal', 1, 8, 3], ['rlm', 4, 6, 1], ['dconst', 1, 7, 3], ['dpp', 3, 7, 2], ['dpenal', 6, 6, 1], ['rlm', 5, 4, 1], ['info', 3, 3, 3],
+  ['rlm', 4, 6, 1], ['dconst', 1, 7, 3], ['dpp', 3, 7, 2], ['dpenal', 6, 6, 1], ['rlm', 5, 4, 1], ['info', 3, 3, 3],
   ['transito', 2, 3, 2], ['dpp', 6, 1, 2], ['rlm', 3, 1, 1],
-  ['legesp', 3, -1, 2], ['legesp', 2, -1, 1], ['pt', 3, -2, 2], ['info', 4, -3, 2], ['dpp', 5, -3, 2], ['dpp', 2, -4, 2], ['legesp', 4, -5, 2]
+  ['legesp', 3, -1, 2], ['legesp', 2, -1, 1], ['dconst', 5, -2, 1], ['pt', 3, -2, 2], ['info', 4, -3, 2], ['dpp', 5, -3, 2], ['dpp', 2, -4, 2], ['legesp', 4, -5, 2]
 ];
 const WEB_ERROS = [ // assuntos em aberto no Caderno de Erros do app web
-  ['dconst', 5, 12, 18, 'Ordem social — 60% (12 erros / 18 acertos), reincidente 2ª vez'],
+  ['dconst', 5, 20, 36, 'Ordem social — 64% (20 erros / 36 acertos), 1ª vez em aberto'],
   ['pt', 1, 27, 43, 'Compreensão e interpretação — 61% (27 erros / 43 acertos), reincidente 3ª vez'],
   ['rlm', 4, 4, 8, 'Porcentagem — 67% (4 erros / 8 acertos), reincidente 2ª vez']
 ];
-const WEB_SESSOES = [ // [data, minutos, acertos, erros] — últimos 30 dias (11/11 a 08/12)
+const WEB_SESSOES = [ // [data, minutos, acertos, erros] — últimos 30 dias (11/11 a 10/12)
   ['2026-11-11', 58, 63, 20], ['2026-11-12', 10, 16, 9], ['2026-11-15', 116, 82, 26], ['2026-11-16', 48, 30, 11], ['2026-11-17', 82, 82, 19], ['2026-11-18', 79, 51, 11],
   ['2026-11-19', 125, 101, 30], ['2026-11-20', 15, 11, 4], ['2026-11-21', 1, 8, 1], ['2026-11-23', 69, 9, 6], ['2026-11-24', 148, 100, 33], ['2026-11-25', 40, 0, 0],
   ['2026-11-26', 30, 0, 0], ['2026-11-27', 30, 0, 0], ['2026-11-29', 107, 62, 23], ['2026-11-30', 40, 10, 0], ['2026-12-02', 230, 104, 34], ['2026-12-03', 40, 0, 0],
-  ['2026-12-04', 27, 0, 0], ['2026-12-06', 247, 126, 32], ['2026-12-07', 30, 0, 0], ['2026-12-08', 111, 89, 12]
+  ['2026-12-04', 27, 0, 0], ['2026-12-06', 247, 126, 32], ['2026-12-07', 30, 0, 0], ['2026-12-08', 111, 89, 12], ['2026-12-10', 193, 80, 26]
 ];
 const WEB_SIMULADO = { data: '2026-11-29', nome: 'Resolução prova PRF 2021 (Cebraspe)', itens: [
   ['etica', 1, 4], ['pt', 8, 6], ['rlm', 1, 0], ['transito', 13, 6], ['ingles', 4, 2], ['dadm', 4, 2], ['dconst', 3, 1], ['info', 5, 1], ['legesp', 5, 1], ['geopol', 4, 0], ['dh', 4, 0], ['dpenal', 5, 0], ['dpp', 5, 0]
 ].map(([discId, ac, er]) => ({ discId, ac, er })) };
 
+const WEB_REF = '2026-12-10b';
 function seedWeb() {
   const ref = '2026-12-10';
   const S = {
     v: 1, criado: hoje(), ultimoBackup: null, cfg: { tamanho: 10, metaMin: 40 },
-    disciplinas: WEB.map((d) => ({ id: d.id, nome: d.nome, peso: 1, sequencial: true, topicos: d.topicos.map((t, i) => ({
+    disciplinas: WEB.map((d) => ({ id: d.id, nome: d.nome, peso: 1, sequencial: false, topicos: d.topicos.map((t, i) => ({
       id: `${d.id}-${i + 1}`, n: i + 1, titulo: t[0], sub: t[1], teoria: !!t[2], teoriaEm: t[2] ? (t[6] && t[6].length > 5 ? t[6] : ref) : null,
       q: { total: t[3], ac: t[4], er: t[5] }, revs: [] })) })),
-    ciclo: null, ciclosFeitos: 7, sessoes: [], erros: [], simulados: [], ajustes: { web: ref }
+    ciclo: null, ciclosFeitos: 7, sessoes: [], erros: [], simulados: [], ajustes: { web: WEB_REF }
   };
   for (const [id, [ac, er]] of Object.entries(WEB_DISC_EXTRA)) { const t = S.disciplinas.find((x) => x.id === id).topicos[0]; if (!t.q.total) t.q = { total: ac + er, ac, er }; }
   const ajusta = (t) => t;
@@ -1909,7 +1910,6 @@ function seedWeb() {
   }
   S.simulados.push({ id: uid(), ...WEB_SIMULADO });
   normalizar(S);
-  for (const d of S.disciplinas) d.sequencial = true;
   return S;
 }
 // Importa o snapshot sem perder o que já havia: guarda uma cópia do estado atual em outra chave do navegador.
@@ -1919,7 +1919,7 @@ function importarWeb(atual) {
 }
 // ===== Estado, timer e interface =====
 let fatiadas = 0; let S = carregar(); let aba = 'ciclo'; let storageOk = true;
-function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); normalizar(o); ajusteCTB90(o); zerarCiclo10(o); limparMetasObsoletas(o); if (!o.ajustes?.web && !(o.sessoes||[]).length && !o.ciclo) return importarWeb(o); return o; } } } catch (e) {} return seedWeb(); }
+function carregar() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.disciplinas) { fatiadas = aplicarFatias(o); refatiar(o); normalizar(o); ajusteCTB90(o); zerarCiclo10(o); limparMetasObsoletas(o); if ((!o.ajustes?.web || (o.ajustes.web !== WEB_REF && !(o.sessoes||[]).some((x) => !x.importado))) && !o.ciclo) return importarWeb(o); return o; } } } catch (e) {} return seedWeb(); }
 function salvar() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; aviso('Não foi possível salvar neste navegador. Exporte um backup em "Dados".'); } }
 let T = (() => { try { return JSON.parse(localStorage.getItem(KEY + '-timer')) || { run: false, start: 0, acc: 0, metaId: null }; } catch (e) { return { run: false, start: 0, acc: 0, metaId: null }; } })();
 const salvaT = () => { try { localStorage.setItem(KEY + '-timer', JSON.stringify(T)); } catch (e) {} };
@@ -2025,7 +2025,7 @@ function vDados() {
   <div class="card"><h2>Backup</h2><p class="mut sm">Seus dados ficam só neste navegador. ${S.ultimoBackup ? 'Último backup: ' + fmt(S.ultimoBackup) + '.' : '<b>Ainda sem backup.</b>'} Exporte de vez em quando e, quando o Estude Certo voltar, use o arquivo para conferir o que estudou aqui.</p>
   <div class="row wrap"><button class="btn" data-act="exporta">Exportar backup</button><button class="btn o" data-act="importa">Importar backup</button></div><input type="file" id="arq" accept="application/json" style="display:none"></div>
   <div class="card"><h2>Versão anterior</h2><p class="mut sm">O app que estava neste endereço continua disponível, com os dados que você tinha salvo nele.</p><a class="btn o" href="anterior/" style="display:inline-block;text-decoration:none">Abrir versão anterior</a></div>
-  <div class="card"><h2>Dados do Estude Certo (app web)</h2><p class="mut sm">Cópia do seu desempenho em 10/12/2026: 14 disciplinas, assuntos concluídos, questões, revisões agendadas, caderno de erros, sessões dos últimos 30 dias e o simulado PRF 2021. Os pesos das disciplinas não estavam definidos no app web.</p><button class="btn o" data-act="importaWeb">Reimportar dados do app web</button></div>
+  <div class="card"><h2>Dados do Estude Certo (app web)</h2><p class="mut sm">${S.ajustes?.web !== WEB_REF ? '<b>⚠ Há dados novos do app web (10/12, noite). Toque em “Reimportar” abaixo; uma cópia do seu estado atual é guardada.</b><br>' : ''}Cópia do seu desempenho em 10/12/2026: 14 disciplinas, assuntos concluídos, questões, revisões agendadas, caderno de erros, sessões dos últimos 30 dias e o simulado PRF 2021. Os pesos das disciplinas não estavam definidos no app web.</p><button class="btn o" data-act="importaWeb">Reimportar dados do app web</button></div>
   <div class="card"><h2>Recomeçar</h2><p class="mut sm">Volta ao edital do PDF (teoria e questões como estavam), apagando ciclo, revisões e sessões feitas aqui.</p><button class="btn r" data-act="reset">Restaurar dados do PDF</button></div>`;
 }
 
